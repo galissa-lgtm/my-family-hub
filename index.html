@@ -3,331 +3,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#718879">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eee5">
 <title>My Family Hub</title>
 <style>
-:root{--sage:#718879;--light:#e8eee8;--cream:#faf8f2;--beige:#eee5d8;--ink:#35443a}
+:root{--bg:#edf0e9;--card:#fffefa;--ink:#34443a;--muted:#788579;--accent:#718b72;--soft:#e2eadd;--line:#e6e9e1}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
-header{background:var(--sage);color:white;padding:25px 18px;border-radius:0 0 22px 22px}
-header h1{margin:0 0 7px;font-size:25px}
-header p{margin:0;font-size:14px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:13px;position:sticky;top:0;background:var(--cream);z-index:5}
-nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 14px;background:var(--beige);color:var(--ink)}
-nav button.active{background:var(--sage);color:white}
-main{max-width:850px;margin:auto;padding:15px}
-section{display:none}
-section.active{display:block}
-.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #00000008}
-h2{font-size:21px}
-h3{font-size:16px;margin-top:4px}
-label{display:block;font-size:13px;color:#788078;margin-top:10px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dddcd3;border-radius:10px;margin:6px 0;background:white;font:inherit;color:var(--ink)}
-textarea{min-height:65px}
-.btn{border:0;border-radius:10px;background:var(--sage);color:white;padding:11px 15px;margin:5px 3px 5px 0;cursor:pointer}
-.btn.alt{background:var(--beige);color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--light);padding:15px;border-radius:13px}
-.stat strong{display:block;font-size:22px;margin-top:7px}
-.entry{border-bottom:1px solid #eee;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.small{font-size:12px;color:#788078}
-footer{text-align:center;color:#888;padding:25px;font-size:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:24px 20px 14px;max-width:1100px;margin:auto}
+.brand{font-size:13px;letter-spacing:3px;color:var(--muted);font-weight:bold}
+h1{font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:9px 0}
+.sub{color:var(--muted);font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:1100px;margin:auto}
+nav button{white-space:nowrap;border:0;border-radius:22px;padding:10px 15px;background:#fff;color:var(--ink);font-size:13px}
+nav button.active{background:var(--accent);color:white}
+main{max-width:1100px;margin:auto;padding:10px 18px 50px}
+.hero{background:#dfe9dc;border-radius:24px;padding:25px;margin-bottom:18px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#637c65;font-weight:bold}
+.hero h2{font:normal 25px Georgia,serif;line-height:1.35;margin:12px 0}
+.hero p{line-height:1.6;color:#526455}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;min-height:120px}
+.card h3{font:normal 19px Georgia,serif;margin:8px 0}
+.card p{font-size:13px;line-height:1.5;color:var(--muted)}
+.bigcard{cursor:pointer;transition:.15s}
+.bigcard:active{transform:scale(.98)}
+.emoji{font-size:25px}
+.section-title{font:normal 24px Georgia,serif;margin:22px 0 14px}
+button{cursor:pointer}
+.action{border:0;border-radius:20px;padding:11px 16px;background:var(--accent);color:white;margin:5px 5px 5px 0}
+.secondary{background:var(--soft);color:var(--ink)}
+.item{background:var(--card);padding:13px 15px;border-radius:14px;margin:8px 0;border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item small{color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;margin:6px 0 12px;font:inherit;color:var(--ink)}
+label{font-size:13px;color:var(--muted)}
+.profile-head{border-radius:22px;padding:22px;margin-bottom:16px;background:var(--soft)}
+.profile-head h2{font:normal 27px Georgia,serif;margin:8px 0}
+.check{accent-color:var(--accent);width:18px;height:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-
 <header>
-<h1>My Family Hub 🌿</h1>
-<p>A little space for our family's everyday life</p>
+ <div class="brand">MY FAMILY HUB</div>
+ <h1>A happier, growing family.</h1>
+ <div class="sub">A little progress every day makes a difference.</div>
 </header>
-
-<nav id="navigation">
-<button class="active" data-page="home">Home</button>
-<button data-page="children">Children</button>
-<button data-page="routines">Routines</button>
-<button data-page="achievements">Achievements</button>
-<button data-page="savings">Savings</button>
-<button data-page="learning">Learning</button>
-<button data-page="quran">Qur'an</button>
-<button data-page="care">Personal Care</button>
-<button data-page="shopping">Shopping</button>
-<button data-page="calendar">Calendar</button>
-<button data-page="progress">Progress</button>
-</nav>
-
-<main>
-<section id="home" class="active">
-<h2>Welcome to your family hub 🌷</h2>
-<p class="small">Organise your family's everyday life, one step at a time.</p>
-<div class="grid">
-<div class="stat">Children<strong id="countChildren">0</strong></div>
-<div class="stat">Routines<strong id="countRoutines">0</strong></div>
-<div class="stat">Achievements<strong id="countAchievements">0</strong></div>
-<div class="stat">Appointments<strong id="countEvents">0</strong></div>
-</div>
-<div class="card">
-<h3>Welcome home</h3>
-<p>Build good habits, celebrate achievements and keep family life organised.</p>
-<button class="btn" onclick="go('children')">Add your first child</button>
-</div>
-</section>
-
-<section id="children">
-<h2>Children's Profiles</h2>
-<div class="card">
-<label>Child's name</label><input id="childName" placeholder="Enter name">
-<label>Date of birth (optional)</label><input id="childDob" type="date">
-<label>Notes (optional)</label><textarea id="childNotes" placeholder="Interests, preferences..."></textarea>
-<button class="btn" onclick="addChild()">Add child</button>
-</div>
-<div id="childrenList"></div>
-</section>
-
-<section id="routines">
-<h2>Daily Routines</h2>
-<div class="card">
-<label>Child</label><select id="routineChild"></select>
-<label>Routine activity</label><input id="routineName" placeholder="e.g. Brush teeth">
-<label>Time of day</label>
-<select id="routineTime"><option>Morning</option><option>After school</option><option>Evening</option><option>Bedtime</option></select>
-<button class="btn" onclick="addRoutine()">Add routine</button>
-</div>
-<div id="routinesList"></div>
-</section>
-
-<section id="achievements">
-<h2>Chores & Achievements ⭐</h2>
-<div class="card">
-<label>Child</label><select id="achievementChild"></select>
-<label>Achievement or task</label><input id="achievementName" placeholder="What did they achieve?">
-<label>Category</label>
-<select id="achievementCategory"><option>Helping at home</option><option>Good behaviour</option><option>Learning</option><option>Responsibility</option><option>Other</option></select>
-<button class="btn" onclick="addAchievement()">Add achievement</button>
-</div>
-<div id="achievementsList"></div>
-</section>
-
-<section id="savings">
-<h2>Rewards & Savings Wallet 💰</h2>
-<div class="card">
-<label>Choose child</label><select id="walletChild" onchange="renderWallet()"></select>
-<div class="grid">
-<div class="stat">Available balance<strong id="available">€0.00</strong></div>
-<div class="stat">Money owed<strong id="owed">€0.00</strong></div>
-</div>
-</div>
-<div class="card">
-<h3>Give a reward</h3>
-<label>Why did they earn it?</label><input id="rewardReason" placeholder="Achievement, helping, special treat...">
-<label>Amount (€)</label><input id="rewardAmount" type="number" min="0.01" step="0.01">
-<label>Payment status</label>
-<select id="rewardStatus"><option value="paid">Paid now</option><option value="owed">Money owed - pay later</option></select>
-<button class="btn" onclick="addReward()">Add reward</button>
-</div>
-<div class="card">
-<h3>Record spending</h3>
-<label>What did they buy?</label><input id="spendReason" placeholder="Describe the purchase">
-<label>Amount (€)</label><input id="spendAmount" type="number" min="0.01" step="0.01">
-<button class="btn" onclick="addSpending()">Record spending</button>
-</div>
-<div class="card"><h3>Transaction history</h3><div id="walletHistory"></div></div>
-</section>
-
-<section id="learning">
-<h2>Learning Academy 📚</h2>
-<div class="card">
-<label>Child</label><select id="learningChild"></select>
-<label>Subject or activity</label><input id="learningSubject" placeholder="Reading, maths, languages...">
-<label>Notes</label><textarea id="learningNotes" placeholder="What did they practise?"></textarea>
-<button class="btn" onclick="addRecord('learning')">Save activity</button>
-</div>
-<div id="learningList"></div>
-</section>
-
-<section id="quran">
-<h2>Qur'an & Islamic Development 🌙</h2>
-<div class="card">
-<label>Child</label><select id="quranChild"></select>
-<label>Activity</label>
-<select id="quranType"><option>Qur'an memorisation</option><option>Qur'an reading</option><option>Daily duas</option><option>Salah</option><option>Islamic studies</option><option>Good manners</option></select>
-<label>Notes</label><input id="quranNotes" placeholder="Surah, dua or activity">
-<button class="btn" onclick="addRecord('quran')">Save activity</button>
-</div>
-<div id="quranList"></div>
-</section>
-
-<section id="care">
-<h2>Personal Care 🌼</h2>
-<div class="card">
-<label>Child</label><select id="careChild"></select>
-<label>Care activity</label>
-<select id="careType"><option>Hair care</option><option>Nails</option><option>Bathing</option><option>Dental care</option><option>Appointment</option><option>Products to buy</option></select>
-<label>Date</label><input id="careDate" type="date">
-<label>Notes</label><input id="careNotes" placeholder="Details">
-<button class="btn" onclick="addRecord('care')">Save reminder</button>
-</div>
-<div id="careList"></div>
-</section>
-
-<section id="shopping">
-<h2>Shopping Lists 🛒</h2>
-<div class="card">
-<label>Item</label><input id="shopName" placeholder="Shopping item">
-<label>Category</label>
-<select id="shopCategory"><option>Groceries</option><option>Cleaning</option><option>Children</option><option>Personal care</option><option>Home</option><option>Other</option></select>
-<button class="btn" onclick="addShopping()">Add item</button>
-</div>
-<div id="shoppingList"></div>
-</section>
-
-<section id="calendar">
-<h2>Appointments & Reminders 📅</h2>
-<div class="card">
-<label>Title</label><input id="eventTitle" placeholder="Appointment or event">
-<label>Date</label><input id="eventDate" type="date">
-<label>Time</label><input id="eventTime" type="time">
-<label>Notes</label><textarea id="eventNotes"></textarea>
-<button class="btn" onclick="addEvent()">Add event</button>
-</div>
-<div id="calendarList"></div>
-</section>
-
-<section id="progress">
-<h2>Family Progress 🌱</h2>
-<div class="card"><h3>Family overview</h3><div id="progressList"></div></div>
-</section>
-</main>
-
-<footer>My Family Hub · Growing together, one day at a time 🌿</footer>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Made with care for every family's journey 🌿</footer>
 
 <script>
-const KEY="myFamilyHub_v1";
-let db;
-try{db=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){db={};}
-["children","routines","achievements","wallet","learning","quran","care","shopping","events"].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
-
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();}
-function el(id){return document.getElementById(id);}
-function val(id){return el(id).value.trim();}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(n){return "€"+Number(n||0).toFixed(2);}
-function go(page){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- el(page).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- renderAll();
+const KEY="myFamilyHub_v2";
+const themes={
+ Sage:{bg:"#edf0e9",card:"#fffefa",accent:"#718b72",soft:"#e2eadd",ink:"#34443a"},
+ Rose:{bg:"#f5eceb",card:"#fffafa",accent:"#b77e85",soft:"#f0dfe1",ink:"#563c43"},
+ Blue:{bg:"#edf2f6",card:"#ffffff",accent:"#6f8ca8",soft:"#dce8f0",ink:"#34495a"},
+ Lavender:{bg:"#f1eef6",card:"#fffefe",accent:"#8c7da9",soft:"#e7e0f0",ink:"#463e56"},
+ Peach:{bg:"#f7efe7",card:"#fffdf9",accent:"#bb8b68",soft:"#f2e2d2",ink:"#594536"}
+};
+let data=JSON.parse(localStorage.getItem(KEY)||"null")||{
+ children:[],routines:[],achievements:[],learning:[],quran:[],prayers:[],
+ appointments:[],care:[],needs:[],transactions:[],settings:{theme:"Sage"}
+};
+let page="Home",childId=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function child(){return data.children.find(c=>c.id===childId)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setTheme(name){
+ let t=themes[name]||themes.Sage;
+ document.documentElement.style.setProperty("--bg",t.bg);
+ document.documentElement.style.setProperty("--card",t.card);
+ document.documentElement.style.setProperty("--accent",t.accent);
+ document.documentElement.style.setProperty("--soft",t.soft);
+ document.documentElement.style.setProperty("--ink",t.ink);
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-
-function childName(id){return db.children.find(c=>c.id===id)?.name||"Unknown";}
-function fillSelect(id){
- let s=el(id),old=s.value;
- s.innerHTML='<option value="">Choose child</option>'+db.children.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
- if(db.children.some(c=>c.id===old))s.value=old;
+function nav(){
+ let links=["Home","Children","Settings"];
+ document.getElementById("nav").innerHTML=links.map(x=>`<button class="${page===x?"active":""}" onclick="go('${x}')">${x==="Home"?"⌂ Home":x==="Children"?"♡ Children":"⚙ Settings"}</button>`).join("");
 }
+function go(p){page=p;childId=null;render()}
+function openChild(id){childId=id;page="Profile";render()}
+const inspirations=[
+ ["Your brain grows when you practise. Mistakes are part of learning.","Try something that feels a little difficult today. Keep practising and ask for help when you need it."],
+ ["You do not have to be perfect to make progress.","Choose one small thing to improve today. Small steps count."],
+ ["Big feelings are okay. You can learn what to do with them.","Pause, take three slow breaths, name your feeling, then choose your next step."],
+ ["Kindness is a strength.","Look for one chance to help someone, listen carefully or make another person feel included."],
+ ["Your effort matters.","When something is difficult, try a different way, take a short break, or ask someone to help."]
+];
+function daily(){let n=Math.floor(Date.now()/86400000)%inspirations.length;return inspirations[n]}
+function home(){
+ let d=daily();
+ return `<section class="hero">
+ <div class="eyebrow">Today's inspiration ✨</div>
+ <h2>${d[0]}</h2><p>${d[1]}</p>
+ <div class="eyebrow">Today's little challenge</div>
+ <p>Choose one task you have been putting off. Spend five focused minutes on it. You can do this!</p>
+ </section>
+ <h2 class="section-title">Your family space</h2>
+ <div class="grid">
+ ${homeCard("👧","Children","Visit each child's personal space","Children")}
+ ${homeCard("🌱","Daily Schedule","Routines and daily tasks","Routines")}
+ ${homeCard("⭐","Achievements","Celebrate effort and progress","Achievements")}
+ ${homeCard("📖","Qur'an Journey","Memorisation and revision","Quran")}
+ ${homeCard("🎓","Learning Academy","School and home learning","Learning")}
+ ${homeCard("🕌","Prayer Tracker","Five daily prayers","Prayers")}
+ ${homeCard("🧼","Personal Care","Healthy everyday habits","Care")}
+ ${homeCard("🛍️","My Needs & Shopping","Things each child needs","Needs")}
+ ${homeCard("📅","Appointments","Keep track of important dates","Appointments")}
+ ${homeCard("💰","Money & Savings","Rewards, spending and savings","Money")}
+ </div>
+ <h2 class="section-title">My daily tasks</h2>
+ ${data.children.length?data.children.map(c=>`<div class="card"><b>${esc(c.name)}</b>${data.routines.filter(x=>x.child===c.id).map(r=>`<div class="item"><span>${esc(r.title)}</span><input class="check" type="checkbox"></div>`).join("")||"<p>No tasks added yet.</p>"}</div>`).join(""):"<p>Add a child to begin creating daily tasks."}</div>`;
+}
+function homeCard(e,t,d,p){return `<div class="card bigcard" onclick="go('${p}')"><div class="emoji">${e}</div><h3>${t}</h3><p>${d}</p></div>`}
 function addChild(){
- let name=val("childName");
- if(!name)return alert("Please enter a child's name.");
- db.children.push({id:String(Date.now()),name,dob:val("childDob"),notes:val("childNotes")});
- ["childName","childDob","childNotes"].forEach(x=>el(x).value="");
- save();
+ let name=prompt("Child's name");if(!name||!name.trim())return;
+ data.children.push({id:id(),name:name.trim(),age:"",theme:"Sage"});save();render();
 }
-function addRoutine(){
- let child=val("routineChild"),name=val("routineName");
- if(!child||!name)return alert("Choose a child and enter a routine.");
- db.routines.push({id:Date.now(),child,name,time:val("routineTime"),done:false});
- el("routineName").value="";save();
+function childrenPage(){
+ return `<h2 class="section-title">Every child has their own space 💚</h2>
+ <p class="sub">Add your children and personalise their profiles.</p>
+ <button class="action" onclick="addChild()">＋ Add a child</button>
+ <div class="grid">${data.children.map(c=>`<div class="card bigcard" onclick="openChild('${c.id}')" style="background:${(themes[c.theme]||themes.Sage).soft}"><div class="emoji">🌼</div><h3>${esc(c.name)}</h3><p>${c.age?esc(c.age)+" years old · ":""}Open personal space →</p></div>`).join("")}</div>`;
 }
-function addAchievement(){
- let child=val("achievementChild"),name=val("achievementName");
- if(!child||!name)return alert("Choose a child and enter an achievement.");
- db.achievements.push({id:Date.now(),child,name,category:val("achievementCategory"),done:false});
- el("achievementName").value="";save();
+function profile(){
+ let c=child();if(!c)return childrenPage();
+ let sections=[
+ ["🌱","My Routine","Routines"],["⭐","My Chores & Achievements","Achievements"],
+ ["🎓","My Learning","Learning"],["📖","My Qur'an Journey","Quran"],
+ ["🕌","My Prayer Tracker","Prayers"],["📅","My Appointments","Appointments"],
+ ["🧼","My Personal Care","Care"],["🛍️","My Needs & Shopping","Needs"],
+ ["💰","My Money & Savings","Money"]
+ ];
+ return `<div class="profile-head" style="background:${(themes[c.theme]||themes.Sage).soft}">
+ <button class="action secondary" onclick="go('Children')">← All children</button>
+ <h2>${esc(c.name)}'s space 🌟</h2><p>Every day is a new chance to learn and grow.</p>
+ <label>My age</label><input value="${esc(c.age||"")}" placeholder="Age" onchange="child().age=this.value;save()">
+ <label>My favourite colour</label><select onchange="child().theme=this.value;save();render()">${Object.keys(themes).map(t=>`<option ${c.theme===t?"selected":""}>${t}</option>`).join("")}</select>
+ </div><div class="grid">${sections.map(s=>`<div class="card bigcard" onclick="openSection('${s[2]}')"><div class="emoji">${s[0]}</div><h3>${s[1]}</h3><p>Open ${esc(c.name)}'s ${s[1].toLowerCase()}</p></div>`).join("")}</div>`;
 }
-function addReward(){
- let child=val("walletChild"),reason=val("rewardReason"),amount=Number(val("rewardAmount"));
- if(!child||!reason||amount<=0)return alert("Enter a child, reason and valid amount.");
- db.wallet.push({id:Date.now(),child,type:"reward",reason,amount,status:val("rewardStatus"),date:new Date().toISOString()});
- el("rewardReason").value="";el("rewardAmount").value="";save();
+let activeSection="";
+function openSection(s){activeSection=s;page=s;render()}
+function addRecord(type,title,extra=""){
+ let c=childId||prompt("Enter the child's name exactly as shown in Children");
+ let found=data.children.find(x=>x.id===c)||data.children.find(x=>x.name.toLowerCase()===String(c).toLowerCase());
+ if(!found){alert("Please choose a child first.");return}
+ let t=title||prompt("What would you like to add?");if(!t)return;
+ let record={id:id(),child:found.id,title:t,extra,date:new Date().toISOString().slice(0,10),done:false};
+ data[type].push(record);save();render();
 }
-function addSpending(){
- let child=val("walletChild"),reason=val("spendReason"),amount=Number(val("spendAmount"));
- if(!child||!reason||amount<=0)return alert("Enter a reason and valid amount.");
- let balance=db.wallet.filter(x=>x.child===child&&((x.type==="reward"&&x.status==="paid")||x.type==="spend")).reduce((a,x)=>a+(x.type==="reward"?x.amount:-x.amount),0);
- if(amount>balance)return alert("Not enough available balance.");
- db.wallet.push({id:Date.now(),child,type:"spend",reason,amount,status:"paid",date:new Date().toISOString()});
- el("spendReason").value="";el("spendAmount").value="";save();
+function records(type){
+ return data[type].filter(x=>!childId||x.child===childId).map(x=>`<div class="item"><span>${esc(x.title)}<br><small>${esc(x.date||"")}${x.extra?" · "+esc(x.extra):""}</small></span><span><input class="check" type="checkbox" ${x.done?"checked":""} onchange="toggle('${type}','${x.id}',this.checked)"><button class="action secondary" onclick="removeRecord('${type}','${x.id}')">×</button></span></div>`).join("")||"<p class='sub'>Nothing here yet. Add your first item.</p>";
 }
-function payReward(id){
- let x=db.wallet.find(t=>t.id===id);
- if(x&&x.status==="owed"){x.status="paid";save();}
+function toggle(type,rid,v){let x=data[type].find(x=>x.id===rid);if(x)x.done=v;save()}
+function removeRecord(type,rid){data[type]=data[type].filter(x=>x.id!==rid);save();render()}
+const config={
+ Routines:["routines","Add a routine or daily task","＋ Add task"],
+ Achievements:["achievements","Celebrate chores, effort and achievements","＋ Add achievement"],
+ Learning:["learning","Record schoolwork, skills and things learned","＋ Add learning"],
+ Quran:["quran","Record memorisation, revision and Qur'an goals","＋ Add Qur'an activity"],
+ Prayers:["prayers","Track Fajr, Dhuhr, Asr, Maghrib and Isha","＋ Add prayer record"],
+ Care:["care","Hair, nails, bathing, dental care and healthy habits","＋ Add care task"],
+ Needs:["needs","Child-specific items to buy — not family groceries","＋ Add an item"],
+ Appointments:["appointments","Keep each child's appointments in one place","＋ Add appointment"]
+};
+function listPage(p){
+ let [type,desc,btn]=config[p];
+ return `<button class="action secondary" onclick="${childId?"page='Profile';render()":"go('Home')"}">← Back</button>
+ <h2 class="section-title">${p==="Quran"?"Qur'an Journey":p}</h2><p class="sub">${desc}</p>
+ <button class="action" onclick="addRecord('${type}')">${btn}</button>${records(type)}`;
 }
-function addRecord(type){
- let child=val(type+"Child");
- if(!child)return alert("Please choose a child.");
- let record={id:Date.now(),child,date:new Date().toISOString()};
- if(type==="learning"){record.title=val("learningSubject");record.notes=val("learningNotes");}
- if(type==="quran"){record.title=val("quranType");record.notes=val("quranNotes");}
- if(type==="care"){record.title=val("careType");record.notes=val("careNotes");record.when=val("careDate");}
- if(!record.title)return alert("Please enter an activity.");
- db[type].push(record);
- let fields={learning:["learningSubject","learningNotes"],quran:["quranNotes"],care:["careNotes","careDate"]};
- fields[type].forEach(x=>el(x).value="");
- save();
+function moneyPage(){
+ let list=data.transactions.filter(x=>!childId||x.child===childId);
+ let balance=list.reduce((a,x)=>a+(x.kind==="reward"&&x.paid?x.amount:x.kind==="spend"?-x.amount:0),0);
+ let owed=list.filter(x=>x.kind==="reward"&&!x.paid).reduce((a,x)=>a+x.amount,0);
+ return `<button class="action secondary" onclick="${childId?"page='Profile';render()":"go('Home')"}">← Back</button>
+ <h2 class="section-title">💰 Money & Savings</h2>
+ <div class="grid"><div class="card"><small>Available balance</small><h2>€${balance.toFixed(2)}</h2></div><div class="card"><small>Money owed</small><h2>€${owed.toFixed(2)}</h2></div></div>
+ <button class="action" onclick="moneyAdd('reward')">＋ Add reward</button>
+ <button class="action secondary" onclick="moneyAdd('spend')">＋ Record spending</button>
+ <h3 class="section-title">History</h3>${list.map(x=>`<div class="item"><span>${esc(x.reason)}<br><small>${x.kind==="reward"?(x.paid?"Paid":"Owed"):"Spending"}</small></span><b>€${x.amount.toFixed(2)}</b>${x.kind==="reward"&&!x.paid?`<button class="action" onclick="payReward('${x.id}')">Mark paid</button>`:""}</div>`).join("")||"<p class='sub'>No transactions yet.</p>"}`;
 }
-function addShopping(){
- let name=val("shopName");if(!name)return alert("Enter an item.");
- db.shopping.push({id:Date.now(),name,category:val("shopCategory"),done:false});
- el("shopName").value="";save();
+function moneyAdd(kind){
+ let c=childId||prompt("Enter the child's name exactly as shown in Children");
+ let found=data.children.find(x=>x.id===c)||data.children.find(x=>x.name.toLowerCase()===String(c).toLowerCase());
+ if(!found){alert("Please choose a child first.");return}
+ let reason=prompt(kind==="reward"?"What did the child earn this reward for?":"What did the child spend money on?");
+ if(!reason)return;
+ let amount=Number(prompt("Amount in euros"));if(!amount||amount<=0)return;
+ let paid=kind==="spend"||confirm("Has this reward already been paid?");
+ data.transactions.push({id:id(),child:found.id,kind,reason,amount,paid,date:new Date().toISOString().slice(0,10)});save();render();
 }
-function addEvent(){
- let title=val("eventTitle"),date=val("eventDate");
- if(!title||!date)return alert("Enter an event title and date.");
- db.events.push({id:Date.now(),title,date,time:val("eventTime"),notes:val("eventNotes")});
- ["eventTitle","eventDate","eventTime","eventNotes"].forEach(x=>el(x).value="");
- save();
+function payReward(rid){let x=data.transactions.find(x=>x.id===rid);if(x){x.paid=true;save();render()}}
+function settings(){
+ return `<h2 class="section-title">Parent settings ⚙️</h2><div class="card"><h3>App appearance</h3><p>Choose the overall family app theme. Children can choose their own profile colours.</p><select onchange="data.settings.theme=this.value;save();setTheme(this.value)">${Object.keys(themes).map(t=>`<option ${data.settings.theme===t?"selected":""}>${t}</option>`).join("")}</select></div>
+ <div class="card"><h3>About your data</h3><p>Your information is saved in this browser on this device. It is not automatically backed up or synchronised to other devices.</p><button class="action secondary" onclick="exportData()">Download a data backup</button></div>`;
 }
-function toggleItem(type,id){
- let x=db[type].find(t=>t.id===id);
- if(x){x.done=!x.done;save();}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-family-hub-backup.json";a.click();URL.revokeObjectURL(a.href);
 }
-function removeItem(type,id){
- db[type]=db[type].filter(x=>x.id!==id);save();
+function render(){
+ nav();setTheme(child()?.theme||data.settings.theme||"Sage");
+ let root=document.getElementById("app");
+ if(page==="Home")root.innerHTML=home();
+ else if(page==="Children")root.innerHTML=childrenPage();
+ else if(page==="Profile")root.innerHTML=profile();
+ else if(page==="Settings")root.innerHTML=settings();
+ else if(page==="Money")root.innerHTML=moneyPage();
+ else if(config[page])root.innerHTML=listPage(page);
+ else root.innerHTML=home();
 }
-function listHTML(items,fn){
- return items.length?items.map(fn).join(""):'<p class="small">Nothing here yet.</p>';
-}
-function renderWallet(){
- let child=val("walletChild");
- let items=db.wallet.filter(x=>x.child===child);
- let available=items.filter(x=>(x.type==="reward"&&x.status==="paid")||x.type==="spend").reduce((a,x)=>a+(x.type==="reward"?x.amount:-x.amount),0);
- let owed=items.filter(x=>x.type==="reward"&&x.status==="owed").reduce((a,x)=>a+x.amount,0);
- el("available").textContent=money(available);
- el("owed").textContent=money(owed);
- el("walletHistory").innerHTML=listHTML(items.slice().reverse(),x=>`
- <div class="entry"><div><b>${esc(x.reason)}</b><div class="small">${x.type==="spend"?"Spending":x.status==="owed"?"Reward · Money owed":"Reward · Paid"}</div></div>
- <div>${x.type==="spend"?"−":"+"}${money(x.amount)}
- ${x.status==="owed"?`<br><button class="btn" onclick="payReward(${x.id})">Mark paid</button>`:""}</div></div>`);
-}
-function renderAll(){
- ["routineChild","achievementChild","walletChild","learningChild","quranChild","careChild"].forEach(fillSelect);
- el("childrenList").innerHTML=listHTML(db.children,c=>`<div class="card"><b>${esc(c.name)}</b><div class="small">${esc(c.dob||"")} ${esc(c.notes||"")}</div><button class="btn alt" onclick="removeItem('children','${c.id}')">Delete profile</button></div>`);
- el("routinesList").innerHTML=listHTML(db.routines,r=>`<div class="entry"><div><b>${esc(r.name)}</b><div class="small">${esc(childName(r.child))} · ${esc(r.time)}</div></div><div><input type="checkbox" style="width:auto" ${r.done?"checked":""} onchange="toggleItem('routines',${r.id})"><button class="btn alt" onclick="removeItem('routines',${r.id})">Delete</button></div></div>`);
- el("achievementsList").innerHTML=listHTML(db.achievements,a=>`<div class="entry"><div><b>${esc(a.name)}</b><div class="small">${esc(childName(a.child))} · ${esc(a.category)}</div></div><div><input type="checkbox" style="width:auto" ${a.done?"checked":""} onchange="toggleItem('achievements',${a.id})"><button class="btn alt" onclick="removeItem('achievements',${a.id})">Delete</button></div></div>`);
- el("learningList").innerHTML=listHTML(db.learning,x=>`<div class="entry"><div><b>${esc(x.title)}</b><div class="small">${esc(childName(x.child))} · ${esc(x.notes)}</div></div></div>`);
- el("quranList").innerHTML=listHTML(db.quran,x=>`<div class="entry"><div><b>${esc(x.title)}</b><div class="small">${esc(childName(x.child))} · ${esc(x.notes)}</div></div></div>`);
- el("careList").innerHTML=listHTML(db.care,x=>`<div class="entry"><div><b>${esc(x.title)}</b><div class="small">${esc(childName(x.child))} · ${esc(x.when||"")} · ${esc(x.notes)}</div></div></div>`);
- el("shoppingList").innerHTML=listHTML(db.shopping,s=>`<div class="entry"><div><b>${esc(s.name)}</b><div class="small">${esc(s.category)}</div></div><div><input type="checkbox" style="width:auto" ${s.done?"checked":""} onchange="toggleItem('shopping',${s.id})"><button class="btn alt" onclick="removeItem('shopping',${s.id})">Delete</button></div></div>`);
- el("calendarList").innerHTML=listHTML(db.events.slice().sort((a,b)=>a.date.localeCompare(b.date)),e=>`<div class="entry"><div><b>${esc(e.title)}</b><div class="small">${esc(e.date)} ${esc(e.time)} · ${esc(e.notes)}</div></div><button class="btn alt" onclick="removeItem('events',${e.id})">Delete</button></div>`);
- el("countChildren").textContent=db.children.length;
- el("countRoutines").textContent=db.routines.length;
- el("countAchievements").textContent=db.achievements.length;
- el("countEvents").textContent=db.events.length;
- el("progressList").innerHTML=`<p>Children: <b>${db.children.length}</b></p><p>Completed routines: <b>${db.routines.filter(x=>x.done).length}</b> of ${db.routines.length}</p><p>Completed achievements: <b>${db.achievements.filter(x=>x.done).length}</b> of ${db.achievements.length}</p><p>Learning activities: <b>${db.learning.length}</b></p><p>Qur'an & Islamic activities: <b>${db.quran.length}</b></p>`;
- renderWallet();
-}
-renderAll();
+render();
 </script>
 </body>
 </html>
