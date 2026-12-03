@@ -3,348 +3,671 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#718879">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eee7">
 <title>My Family Hub</title>
 <style>
-:root{--bg:#f5f4ed;--card:#fffefa;--ink:#35463b;--muted:#7d897f;--green:#718879;--soft:#e6eee6;--line:#e6e8df}
+:root{
+ --bg:#f4f5ef;--surface:#fff;--ink:#29352e;--muted:#78847b;
+ --primary:#718b78;--soft:#e7eee6;--line:#e6e9e2;
+ --shadow:0 5px 22px #26352b0b;--radius:20px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header,nav,main{max-width:1050px;margin:auto}
-header{padding:22px 18px 8px}
-.brand{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:bold}
-h1{font-size:27px;margin:9px 0 4px}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}
-p{line-height:1.55}.muted,.small{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px}
-nav button,.tab{border:0;background:white;color:var(--ink);padding:11px 16px;border-radius:22px;white-space:nowrap;font-weight:bold}
-nav button.active,.tab.active{background:var(--green);color:white}
-main{padding:12px 18px 45px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px #263b2c08}
-.hero{background:linear-gradient(135deg,#e5eee6,#f3ecdf);padding:24px;border-radius:23px;margin-bottom:15px}
-.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--green);font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
-.tile{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:17px;text-align:left;color:var(--ink);cursor:pointer}
-.tile span{font-size:25px}.tile strong{display:block;margin:8px 0 5px}
-button{cursor:pointer;font:inherit}
-.primary{border:0;background:var(--green);color:white;border-radius:11px;padding:11px 15px;font-weight:bold}
-.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:10px 13px}
-.danger{color:#a24d43}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 12px}
-textarea{min-height:75px}label{font-size:13px;font-weight:bold;display:block;margin-top:8px}
-.tabs{display:flex;gap:7px;overflow-x:auto;margin:13px 0}
-.tabs button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:20px;padding:9px 13px;white-space:nowrap}
-.tabs button.active{background:var(--green);color:white}
-.hidden{display:none!important}.back{margin-bottom:13px}
-.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.item:last-child{border:0}.item-main{flex:1;min-width:0}
-.checkline{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.checkline input{width:19px;height:19px;flex-shrink:0;margin:1px 0;accent-color:var(--green)}
-.checkline.done .checktext{text-decoration:line-through;color:var(--muted)}
-.progress{height:8px;background:var(--soft);border-radius:10px;overflow:hidden;margin:9px 0}
-.progress>div{height:100%;background:var(--green);width:0}
-.pill{display:inline-block;background:var(--soft);padding:5px 9px;border-radius:15px;font-size:11px}
-.big{font-size:32px;font-weight:bold}
-.timer{text-align:center;font-size:42px;font-weight:bold;margin:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(min-width:700px){main{padding-top:20px}.hero{padding:30px}}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#f4f5eff2;
+ backdrop-filter:blur(12px);padding:15px 5%;display:flex;
+ align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,serif;font-size:23px;font-weight:bold}
+.brand span{color:var(--primary)}
+.iconbtn{border:0;background:var(--surface);border-radius:50%;
+ width:43px;height:43px;box-shadow:var(--shadow);font-size:20px}
+main{max-width:1050px;margin:auto;padding:22px 5% 60px}
+.page{display:none}.page.active{display:block}
+h1,h2,h3{font-family:Georgia,serif;font-weight:600}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.2;margin:8px 0}
+h2{font-size:25px;margin:8px 0 15px}
+h3{font-size:19px;margin:5px 0}
+p{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--radius);padding:19px;margin:13px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#e4ece2,#f4eee4);
+ padding:28px;border-radius:26px;margin:12px 0 20px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;
+ color:var(--primary);font-weight:bold}
+.btn{border:0;border-radius:13px;padding:11px 16px;
+ background:var(--primary);color:white;font-weight:600}
+.btn.secondary{background:var(--soft);color:var(--ink)}
+.btn.danger{background:#f8e6e3;color:#994b40}
+.btn.small{padding:7px 11px;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:18px;background:white;
+ padding:17px;text-align:left;width:100%;color:var(--ink)}
+.tile .emoji{font-size:27px;display:block;margin-bottom:8px}
+.tile p{font-size:13px;margin:4px 0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
+ border-radius:11px;background:white;color:var(--ink);margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;font-weight:600;display:block;margin-top:8px}
+.muted{color:var(--muted);font-size:13px}
+.listitem{display:flex;align-items:center;gap:10px;padding:11px 0;
+ border-bottom:1px solid var(--line)}
+.listitem:last-child{border:0}
+.listitem input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--primary)}
+.progress{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--primary);width:0}
+.back{border:0;background:none;color:var(--primary);font-weight:bold;padding:8px 0}
+.notice{background:#f4f0e5;border-radius:13px;padding:13px;font-size:13px;color:#625b48}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:8px 13px}
+.tab.active{background:var(--soft);border-color:var(--primary)}
+.overlay{display:none;position:fixed;inset:0;background:#17231b66;z-index:9}
+.overlay.show{display:block}
+.drawer{position:fixed;right:-440px;top:0;bottom:0;width:min(420px,92vw);
+ background:var(--bg);z-index:10;overflow:auto;padding:22px;
+ transition:right .25s ease;box-shadow:-10px 0 35px #0001}
+.drawer.open{right:0}
+.drawerhead{display:flex;justify-content:space-between;align-items:center}
+.childhero{padding:23px;border-radius:22px;margin:12px 0;background:var(--soft)}
+.chatbox{background:#f7f8f4;border-radius:15px;padding:14px;min-height:100px;
+ white-space:pre-wrap;margin:12px 0}
+.message{padding:12px 14px;border-radius:14px;margin:9px 0;max-width:92%}
+.message.ai{background:#e8eee6}.message.user{background:#e9e5dc;margin-left:auto}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:500px){main{padding-left:4%;padding-right:4%}.hero{padding:21px}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brand">MY FAMILY HUB</div>
- <h1 id="pageTitle">Growing together 🌱</h1>
- <div class="small" id="today"></div>
+ <div class="brand">My <span>Family</span> Hub</div>
+ <button class="iconbtn" onclick="openSettings()" aria-label="Settings">⚙</button>
 </header>
-<nav id="nav">
- <button class="active" onclick="home()">Home</button>
- <button onclick="childrenPage()">Children</button>
- <button onclick="settingsPage()">Settings</button>
-</nav>
+
 <main>
-<section id="home">
- <div class="hero">
-  <div class="tag">Today's family reminder</div>
-  <h2 id="homeMessage"></h2>
-  <p id="homeWisdom"></p>
- </div>
- <div class="card">
-  <div class="tag">Understand your brain</div>
-  <h2 id="brainTitle"></h2><p id="brainText"></p><p class="small" id="brainTip"></p>
- </div>
- <div class="card">
-  <div class="tag">Today's brain challenge</div>
-  <h2 id="challengeTitle"></h2><p id="challengeText"></p>
-  <label>Choose a child</label><select id="challengeChild" onchange="challengeForChild()"></select>
-  <div class="small" id="challengeLevel"></div>
-  <label>Timer</label><select id="timerChoice" onchange="resetTimer()">
-   <option value="300">5 minutes</option><option value="180">3 minutes</option><option value="600">10 minutes</option>
-  </select>
-  <div class="timer" id="timer">05:00</div>
-  <div class="row"><button class="primary" onclick="startTimer()">Start</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button></div>
-  <button class="primary" style="width:100%;margin-top:12px" onclick="finishChallenge()">I completed it ✓</button>
- </div>
- <div class="card">
-  <div class="tag">Emotional intelligence</div><h2 id="emotionTitle"></h2><p id="emotionText"></p><p class="small" id="reflection"></p>
- </div>
- <div class="card"><div class="tag">Move your body</div><h3 id="moveTitle"></h3><p id="moveText"></p></div>
- <button class="primary" onclick="childrenPage()">Open children's personal spaces →</button>
-</section>
+ <!-- HOME -->
+ <section id="home" class="page active">
+  <div class="hero">
+   <div class="eyebrow">A little space to grow together</div>
+   <h1 id="greeting">Welcome to your family hub.</h1>
+   <p>Small steps, kind hearts and meaningful moments make a beautiful family life.</p>
+  </div>
 
-<section id="children" class="hidden">
- <div class="row"><div><h2>Our Children</h2><p class="small">Each child has an individual space.</p></div><button class="primary" onclick="addChild()">+ Add child</button></div>
- <div class="grid" id="childGrid"></div>
-</section>
+  <div class="card">
+   <div class="eyebrow">Today's family reminder</div>
+   <h2 id="dailyReminder">Every little step counts.</h2>
+   <p id="dailyText">Progress is built through small actions repeated with care.</p>
+  </div>
 
-<section id="profile" class="hidden">
- <button class="secondary back" onclick="childrenPage()">← All children</button>
- <div class="hero" id="profileHeader"></div>
- <div class="tabs" id="profileTabs"></div>
- <div id="profileBody"></div>
-</section>
+  <div class="grid">
+   <div class="card">
+    <div class="eyebrow">Brain fact</div>
+    <h3>Practice builds pathways</h3>
+    <p>When we practise a skill, connections in the brain become stronger.</p>
+   </div>
+   <div class="card">
+    <div class="eyebrow">Today's challenge</div>
+    <h3>Notice something kind</h3>
+    <p>Do one thoughtful thing for someone in your family today.</p>
+   </div>
+   <div class="card">
+    <div class="eyebrow">Emotional intelligence</div>
+    <h3>Name the feeling</h3>
+    <p>Pause and ask: What am I feeling, and what might I need?</p>
+   </div>
+   <div class="card">
+    <div class="eyebrow">Move your body</div>
+    <h3>Five-minute movement</h3>
+    <p>Stretch, dance or walk around. A little movement can refresh the mind.</p>
+   </div>
+  </div>
 
-<section id="settings" class="hidden">
- <h2>Family Settings</h2>
- <div class="card"><h3>App appearance</h3><label>Family theme</label>
- <select id="familyTheme" onchange="setFamilyTheme(this.value)">
- <option value="sage">Sage green</option><option value="cream">Warm cream</option><option value="pink">Soft pink</option><option value="red">Terracotta red</option><option value="green">Fresh green</option></select></div>
- <div class="card"><h3>Backup your family data</h3><p class="small">Download a copy of the information saved on this device.</p><button class="primary" onclick="backup()">Download backup</button></div>
- <div class="card"><h3>Important information</h3><p class="small">This version saves data in this browser on this device. It does not yet synchronise between devices or send automatic notifications.</p></div>
-</section>
+  <div class="card">
+   <div class="row">
+    <div>
+     <div class="eyebrow">Your family</div>
+     <h2>A place for everyone to grow</h2>
+     <p>Every family member has a special space here.</p>
+    </div>
+    <div style="font-size:35px">🏡</div>
+   </div>
+   <button class="btn" onclick="showPage('children')">Meet your family →</button>
+  </div>
+ </section>
+
+ <!-- CHILDREN -->
+ <section id="children" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+  <div class="hero">
+   <div class="eyebrow">Your family, your little team</div>
+   <h1>Every child has a story.</h1>
+   <p>A special place to learn, discover, practise and grow.</p>
+  </div>
+  <div class="row"><h2>Family members</h2><button class="btn small" onclick="openSettings()">＋ Add child</button></div>
+  <div id="childrenGrid" class="grid"></div>
+ </section>
+
+ <!-- CHILD PROFILE -->
+ <section id="profile" class="page">
+  <button class="back" onclick="showPage('children')">← All children</button>
+  <div id="profileHero" class="childhero"></div>
+  <h2>My Space</h2>
+  <p>Choose what you would like to explore today.</p>
+  <div id="profileSections" class="grid"></div>
+ </section>
+
+ <!-- SECTION PAGE -->
+ <section id="sectionPage" class="page">
+  <button class="back" onclick="backToProfile()">← Back to My Space</button>
+  <div id="sectionContent"></div>
+ </section>
 </main>
-<footer>My Family Hub · Every small step matters 🌱</footer>
+
+<footer>My Family Hub · Growing together, one day at a time</footer>
+
+<div class="overlay" id="overlay" onclick="closeSettings()"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawerhead">
+  <h2>Family Settings</h2>
+  <button class="iconbtn" onclick="closeSettings()">×</button>
+ </div>
+
+ <div class="card">
+  <h3>Family preferences</h3>
+  <label>App theme</label>
+  <select id="familyTheme" onchange="setFamilyTheme(this.value)">
+   <option value="sage">Sage & cream</option>
+   <option value="pink">Soft pink</option>
+   <option value="blue">Soft blue</option>
+   <option value="cream">Warm cream</option>
+   <option value="green">Fresh green</option>
+  </select>
+  <label>Currency</label>
+  <select id="currency" onchange="saveSetting('currency',this.value)">
+   <option value="EUR">Euro (€)</option><option value="USD">US Dollar ($)</option>
+   <option value="GBP">British Pound (£)</option><option value="TZS">Tanzanian Shilling (TZS)</option>
+   <option value="KES">Kenyan Shilling (KES)</option>
+  </select>
+ </div>
+
+ <div class="card">
+  <h3>Prayer location</h3>
+  <label>City / location</label>
+  <input id="location" placeholder="Enter your city and country">
+  <button class="btn small" onclick="saveLocation()">Save location</button>
+  <button class="btn secondary small" onclick="getPrayerLocation()">Use device location</button>
+  <p class="muted">Prayer times will use this location when the prayer-time service is available.</p>
+ </div>
+
+ <div class="card">
+  <h3>Children profiles</h3>
+  <div id="settingsChildren"></div>
+  <button class="btn" onclick="editChild()">＋ Add a child</button>
+  <div id="childEditor" style="display:none;margin-top:15px">
+   <label>Child's name</label><input id="childName" placeholder="Name">
+   <label>Age</label><input id="childAge" type="number" min="1" max="25" placeholder="Age">
+   <label>School (optional)</label><input id="childSchool" placeholder="School name">
+   <label>Class / grade</label><input id="childGrade" placeholder="e.g. 4e primaire">
+   <label>Language of instruction</label>
+   <select id="childLanguage"><option>French</option><option>English</option><option>Swahili</option><option>Arabic</option><option>Dutch</option></select>
+   <label>Child's theme</label>
+   <select id="childTheme"><option value="sage">Sage</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="cream">Cream</option></select>
+   <div class="row">
+    <button class="btn" onclick="saveChild()">Save child</button>
+    <button class="btn secondary" onclick="cancelChildEdit()">Cancel</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>AI Learning Assistant</h3>
+  <p class="muted">Connect your secure backend endpoint here when it is ready. Do not paste an OpenAI API key in this app.</p>
+  <label>Backend URL</label>
+  <input id="aiEndpoint" placeholder="https://your-worker.example.workers.dev">
+  <button class="btn small" onclick="saveSetting('aiEndpoint',document.getElementById('aiEndpoint').value)">Save endpoint</button>
+  <p class="muted" id="aiStatus">AI connection has not been configured.</p>
+ </div>
+
+ <div class="card">
+  <h3>Backup & restore</h3>
+  <button class="btn secondary" onclick="downloadBackup()">Download family backup</button>
+  <label>Restore backup file</label>
+  <input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreBackup(event)">
+  <p class="muted">Keep a backup before replacing or resetting your app.</p>
+ </div>
+</aside>
 
 <script>
-const KEY="myFamilyHub_v4";
-const $=id=>document.getElementById(id);
-let db=JSON.parse(localStorage.getItem(KEY)||'{"children":[],"theme":"sage"}');
-let child=null,section="overview",subtab="school",timerLeft=300,timerRun=null;
+const STORAGE_KEY = "myFamilyHub_v4";
 
-const sections=[
- ["overview","🏡","My Space"],["routine","☀️","My Routine"],["goals","⭐","Goals & Achievements"],
- ["learning","📚","Learning Academy"],["quran","📖","Qur'an Journey"],["prayers","🕌","Prayer Tracker"],
- ["care","🧼","Personal Care"],["needs","🛍️","My Needs"],["money","💰","Money & Savings"]
-];
-const surahs=["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","'Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takathur","Al-'Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
-const careInfo=[
- ["Dental care","Clean teeth to remove food and plaque and help prevent tooth decay.","Brush gently for about two minutes with fluoride toothpaste. Brush in the morning and before bed. An adult can help younger children."],
- ["Hand washing","Washing hands helps remove germs and reduces the spread of illness.","Use soap and clean running water. Rub palms, backs of hands, between fingers and under nails for at least 20 seconds."],
- ["Bathing","Regular washing keeps skin clean and helps children feel comfortable.","Wash the body gently, rinse well and dry skin folds. Use a clean towel and fresh clothes."],
- ["Hair care","Clean, gently cared-for hair helps keep the scalp comfortable.","Use a suitable shampoo, rinse well and gently detangle. Choose a routine that suits the child's hair."],
- ["Nail care","Short, clean nails help reduce dirt collecting under nails.","Wash under nails and ask an adult to trim them safely. Never share nail tools."],
- ["Clean clothes","Fresh clothes help keep the body comfortable and clean.","Change underwear and socks daily, and change clothes when dirty or sweaty."]
-];
-const challenges=[
- ["Word explorer","Write five countries beginning with S. Can you name their continents?","words"],
- ["Memory test","Look around for 30 seconds. Look away and remember ten things you saw.","memory"],
- ["Number detective","Find three ways to make 24 using addition, subtraction or multiplication.","math"],
- ["Logic puzzle","What comes next: 2, 4, 8, 16, __? Explain your answer.","logic"],
- ["Kindness mission","Think of three ways to make someone feel included and appreciated.","social"],
- ["Creative thinking","Invent a useful machine for your home. Draw it or explain how it works.","creative"],
- ["Observation","Find five objects that have something in common. Explain the connection.","thinking"]
-];
-const brainFacts=[
- ["Practice changes your brain","When you practise a skill, connections between brain cells can become stronger.","Try a difficult task in small steps. Practice helps learning."],
- ["Sleep supports memory","Sleep helps the brain process and organise what was learned during the day.","A calm and regular bedtime routine can help."],
- ["Attention needs practice","Focusing on one task at a time can help build attention skills.","Try five minutes without switching activities."],
- ["Mistakes are information","A mistake shows you what to practise next. It does not mean you cannot learn.","Try saying: I haven't learned this yet."]
-];
-const emotions=[
- ["Name your feeling","You might feel angry, worried, excited or disappointed. Naming a feeling can help you understand it.","Think: What feeling did I notice today?"],
- ["Pause before reacting","Stop, take a slow breath, name the feeling and choose your next action.","Think: What helps me calm down?"],
- ["Empathy","Empathy means trying to understand what another person might be feeling.","Think: How can I help someone who feels left out?"],
- ["Patience","Patience means waiting, listening and continuing to try without giving up.","Think: When did I practise patience today?"]
-];
-const moves=[["Movement break","Do ten gentle jumps, stretch your arms and walk around for one minute."],["Balance challenge","Stand on one foot for ten seconds, then change sides."],["Stretch time","Reach up, gently stretch your legs and roll your shoulders."]];
+const defaultDB = {
+ children:[],
+ settings:{
+  theme:"sage",currency:"EUR",location:"",aiEndpoint:""
+ }
+};
 
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function day(){return Math.floor(Date.now()/86400000)}
-function today(){return new Date().toISOString().slice(0,10)}
-function defaults(){
- let routine=(arr)=>arr.map((text,i)=>({id:String(i)+Math.random(),text,done:false}));
- return {
-  id:String(Date.now()+Math.random()),name:"",age:"",school:"",grade:"",language:"",
-  theme:"sage",subjects:[],madrasaSubjects:["Qur'an","Arabic","Aqeedah","Fiqh","Hadith","Seerah"],
-  timetable:{school:{},madrasa:{}},
-  lessons:{school:[],madrasa:[]},
-  records:{morning:routine(["Wake up and make the bed","Brush teeth","Wash face","Get dressed","Have breakfast","Prepare school bag"]),
-   evening:routine(["Put away school things","Take a bath","Brush teeth","Prepare clothes for tomorrow","Read Qur'an","Get ready for bed"])},
-  goals:[],quran:{},revision:[],prayers:{},prayerTimes:{Fajr:"",Dhuhr:"",Asr:"",Maghrib:"",Isha:""},
-  careChecks:{},needs:[],rewards:[],spending:[]
+let db = loadDB();
+let activeChildId = null;
+let editingChildId = null;
+let currentSection = "";
+
+function loadDB(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!saved) return structuredClone(defaultDB);
+  const data = {...defaultDB,...saved};
+  data.settings = {...defaultDB.settings,...(saved.settings||{})};
+  if(!Array.isArray(data.children)) data.children=[];
+  data.children.forEach(ensureChild);
+  return data;
+ }catch(e){return structuredClone(defaultDB)}
+}
+function ensureChild(c){
+ c.id ||= "child_"+Math.random().toString(36).slice(2,10);
+ c.age ??= "";
+ c.school ??= "";
+ c.grade ??= "";
+ c.language ??= "French";
+ c.theme ??= "sage";
+ c.routines ||= {morning:[],evening:[]};
+ c.goals ||= [];
+ c.subjects ||= [];
+ c.timetable ||= {};
+ c.lessons ||= [];
+ c.quran ||= {};
+ c.revision ||= [];
+ c.prayers ||= {};
+ c.prayerTimes ||= {};
+ c.careChecks ||= {};
+ c.needs ||= [];
+ c.rewards ||= [];
+ c.spending ||= [];
+}
+function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
+function saveSetting(key,value){db.settings[key]=value;saveDB();if(key==="aiEndpoint")updateAIStatus()}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function getChild(){return db.children.find(c=>c.id===activeChildId)}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+ if(id==="children")renderChildren();
+}
+function openSettings(){
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("drawer").classList.add("open");
+ renderSettings();
+}
+function closeSettings(){
+ document.getElementById("overlay").classList.remove("show");
+ document.getElementById("drawer").classList.remove("open");
+}
+function setFamilyTheme(theme){
+ db.settings.theme=theme;saveDB();applyTheme();
+}
+function applyTheme(){
+ const themes={
+  sage:["#f4f5ef","#718b78","#e7eee6"],
+  pink:["#faf1f3","#b77e91","#f3e3e9"],
+  blue:["#f1f5f8","#718ba6","#e2ebf3"],
+  cream:["#f7f2e8","#a58a61","#eee6d6"],
+  green:["#f1f5ef","#648568","#e1ebdf"]
  };
-}
-function show(id,title){
- ["home","children","profile","settings"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");
- $("pageTitle").textContent=title;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- let i={home:0,children:1,settings:2}[id];if(i!==undefined)document.querySelectorAll("nav button")[i].classList.add("active");
-}
-function home(){show("home","Growing together 🌱")}
-function childrenPage(){renderChildren();show("children","Our Children")}
-function settingsPage(){$("familyTheme").value=db.theme||"sage";show("settings","Settings")}
-function setFamilyTheme(v){db.theme=v;save();applyTheme(v)}
-function addChild(){
- let name=prompt("Child's name:");if(!name||!name.trim())return;
- let age=prompt("Age (in years):")||"";
- let c=defaults();c.name=name.trim();c.age=age;db.children.push(c);save();renderChildren();
+ const t=themes[db.settings.theme]||themes.sage;
+ document.documentElement.style.setProperty("--bg",t[0]);
+ document.documentElement.style.setProperty("--primary",t[1]);
+ document.documentElement.style.setProperty("--soft",t[2]);
 }
 function renderChildren(){
- $("childGrid").innerHTML=db.children.length?db.children.map(c=>`<button class="tile" onclick="openProfile('${c.id}')"><span>🌼</span><strong>${esc(c.name)}</strong><small>${esc(c.age?c.age+" years old":"Personal profile")}</small></button>`).join(""):'<div class="card"><h3>Welcome to your family space 🌱</h3><p class="small">Add a child to create their own personal profile.</p></div>';
+ const el=document.getElementById("childrenGrid");
+ if(!db.children.length){
+  el.innerHTML='<div class="card"><h3>Your family starts here</h3><p>Add your first child using Family Settings.</p><button class="btn" onclick="openSettings()">Add a child</button></div>';
+  return;
+ }
+ el.innerHTML=db.children.map(c=>`
+  <button class="tile" onclick="openProfile('${c.id}')">
+   <span class="emoji">🌱</span><h3>${esc(c.name||"My child")}</h3>
+   <p>${esc(c.age?c.age+" years old":"Age not set")} · ${esc(c.grade||"Class not set")}</p>
+   <p>Open personal space →</p>
+  </button>`).join("");
 }
 function openProfile(id){
- child=db.children.find(c=>c.id===id);if(!child)return;
- applyTheme(child.theme);section="overview";
- $("profileHeader").innerHTML=`<div class="tag">My personal space</div><h2>${esc(child.name)} 🌟</h2><p>${esc(child.age?child.age+" years old":"")} ${child.grade?" · "+esc(child.grade):""}</p><p class="small">${esc(child.school||"School details can be added in Learning Academy")}</p><label>My profile colour</label><select onchange="setChildTheme(this.value)">${themeOptions(child.theme)}</select>`;
- renderTabs();renderSection();show("profile",child.name+"'s Space");
+ activeChildId=id;
+ const c=getChild();if(!c)return;
+ const themes={sage:"#e7eee6",pink:"#f3e3e9",blue:"#e2ebf3",cream:"#eee6d6"};
+ document.getElementById("profileHero").style.background=themes[c.theme]||themes.sage;
+ document.getElementById("profileHero").innerHTML=`
+  <div class="eyebrow">A special place just for you</div>
+  <h1>Welcome, ${esc(c.name||"friend")}! 🌟</h1>
+  <p>You are special. Every day is a new chance to learn, try and grow.</p>
+  <p>${esc(c.grade||"")} ${c.age?"· "+esc(c.age)+" years old":""}</p>`;
+ const sections=[
+  ["routine","🌅","My Routine","Morning and evening habits"],
+  ["goals","🏆","Goals & Achievements","Small steps and celebrations"],
+  ["learning","📚","Learning Academy","Lessons, practice and AI tutor"],
+  ["quran","📖","Qur'an Journey","Surah progress and revision"],
+  ["prayers","🕌","Prayer Tracker","Daily salah tracker"],
+  ["care","🧼","Personal Care","Healthy everyday habits"],
+  ["needs","🛍️","My Needs","Things I need"],
+  ["money","💰","Money & Savings","Rewards, savings and spending"]
+ ];
+ document.getElementById("profileSections").innerHTML=sections.map(s=>`
+  <button class="tile" onclick="openSection('${s[0]}')"><span class="emoji">${s[1]}</span>
+  <h3>${s[2]}</h3><p>${s[3]}</p></button>`).join("");
+ showPage("profile");
 }
-function themeOptions(v){return [["sage","Sage green"],["cream","Warm cream"],["pink","Soft pink"],["red","Terracotta red"],["green","Fresh green"]].map(x=>`<option value="${x[0]}" ${v===x[0]?"selected":""}>${x[1]}</option>`).join("")}
-function setChildTheme(v){child.theme=v;save();applyTheme(v)}
-function renderTabs(){
- $("profileTabs").innerHTML=sections.map(s=>`<button class="${section===s[0]?"active":""}" onclick="openSection('${s[0]}')">${s[1]} ${s[2]}</button>`).join("");
+function backToProfile(){openProfile(activeChildId)}
+function openSection(name){
+ currentSection=name;
+ const c=getChild();if(!c)return;
+ const titles={routine:"My Routine",goals:"Goals & Achievements",learning:"Learning Academy",
+ quran:"Qur'an Journey",prayers:"Prayer Tracker",care:"Personal Care",needs:"My Needs",money:"Money & Savings"};
+ document.getElementById("sectionContent").innerHTML=`<div class="eyebrow">${esc(c.name||"My space")}</div><h1>${titles[name]}</h1>${sectionHTML(name,c)}`;
+ showPage("sectionPage");
 }
-function openSection(s){section=s;renderTabs();renderSection()}
-function renderSection(){
- if(!child)return;
- let b=$("profileBody");
- if(section==="overview"){b.innerHTML=`<div class="grid">${sections.slice(1).map(s=>`<button class="tile" onclick="openSection('${s[0]}')"><span>${s[1]}</span><strong>${s[2]}</strong><small>Open ${s[2].toLowerCase()}</small></button>`).join("")}</div>`;return}
- if(section==="routine"){renderRoutine();return}
- if(section==="goals"){renderGoals();return}
- if(section==="learning"){renderLearning();return}
- if(section==="quran"){renderQuran();return}
- if(section==="prayers"){renderPrayers();return}
- if(section==="care"){renderCare();return}
- if(section==="needs"){renderNeeds();return}
- if(section==="money"){renderMoney();return}
+function sectionHTML(name,c){
+ if(name==="routine")return routineHTML(c);
+ if(name==="goals")return goalsHTML(c);
+ if(name==="learning")return learningHTML(c);
+ if(name==="quran")return quranHTML(c);
+ if(name==="prayers")return prayersHTML(c);
+ if(name==="care")return careHTML(c);
+ if(name==="needs")return needsHTML(c);
+ if(name==="money")return moneyHTML(c);
+ return "";
 }
-function ensureDaily(){
- ["morning","evening"].forEach(k=>{child.records[k]=child.records[k]||[]});
- if(child.routineDate!==today()){
-  ["morning","evening"].forEach(k=>child.records[k].forEach(x=>x.done=false));
-  child.routineDate=today();save();
+
+/* ROUTINE */
+function routineHTML(c){
+ return ["morning","evening"].map(type=>`
+ <div class="card"><h3>${type==="morning"?"☀️ Morning routine":"🌙 Evening routine"}</h3>
+ <div id="${type}List">${(c.routines[type]||[]).map((x,i)=>`
+ <div class="listitem"><input type="checkbox" ${x.done?"checked":""} onchange="toggleRoutine('${type}',${i},this.checked)">
+ <span style="flex:1">${esc(x.text)}</span><button class="btn danger small" onclick="removeRoutine('${type}',${i})">×</button></div>`).join("")}</div>
+ <div class="row"><input id="${type}New" placeholder="Add a routine task" style="flex:1">
+ <button class="btn small" onclick="addRoutine('${type}')">Add</button></div></div>`).join("");
+}
+function addRoutine(type){
+ const c=getChild(),v=document.getElementById(type+"New").value.trim();if(!v)return;
+ c.routines[type].push({text:v,done:false});saveDB();openSection("routine");
+}
+function toggleRoutine(type,i,v){getChild().routines[type][i].done=v;saveDB()}
+function removeRoutine(type,i){getChild().routines[type].splice(i,1);saveDB();openSection("routine")}
+
+/* GOALS */
+function goalsHTML(c){
+ return `<div class="card"><h3>Set a little goal</h3>
+ <input id="goalNew" placeholder="What would you like to achieve?">
+ <button class="btn" onclick="addGoal()">Add goal</button></div>
+ <div class="card">${c.goals.map((g,i)=>`<div class="listitem">
+ <input type="checkbox" ${g.done?"checked":""} onchange="toggleGoal(${i},this.checked)">
+ <span style="flex:1">${esc(g.text)}</span>
+ <button class="btn danger small" onclick="deleteGoal(${i})">×</button></div>`).join("")||"<p>No goals yet. Start with one small step.</p>"}</div>`;
+}
+function addGoal(){const v=document.getElementById("goalNew").value.trim();if(v){getChild().goals.push({text:v,done:false});saveDB();openSection("goals")}}
+function toggleGoal(i,v){getChild().goals[i].done=v;saveDB()}
+function deleteGoal(i){getChild().goals.splice(i,1);saveDB();openSection("goals")}
+
+/* LEARNING ACADEMY */
+const curriculum={
+ French:["Vocabulary","Reading comprehension","Grammar","Verbs and conjugation","Spelling","Writing"],
+ Maths:["Addition and subtraction","Multiplication","Division","Fractions","Measurements","Geometry"],
+ Science:["Living things","The human body","Plants","Animals","Water and weather","The environment"],
+ English:["Vocabulary","Reading","Grammar","Speaking","Writing"],
+ History:["Past and present","Historical events","People and communities"],
+ Geography:["Maps and directions","Countries and continents","Landscapes"],
+ Dutch:["Vocabulary","Reading","Grammar","Speaking","Writing"],
+ Arabic:["Alphabet","Reading","Vocabulary","Writing"],
+};
+function learningHTML(c){
+ const subjects=c.subjects.length?c.subjects:["French","Maths","Science","English","History","Geography"];
+ const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ return `<div class="card"><div class="eyebrow">Your learning profile</div>
+ <h3>${esc(c.grade||"Class not set")} · ${esc(c.language||"French")}</h3>
+ <p>Suggested subjects and topics are a starting point. Your child's school may follow a different programme.</p>
+ <label>Choose a subject</label><select id="learnSubject" onchange="showTopics()">${subjects.map(s=>`<option>${esc(s)}</option>`).join("")}</select>
+ <label>Choose a topic</label><select id="learnTopic">${(curriculum[subjects[0]]||["Introduction","Practice","Revision"]).map(t=>`<option>${t}</option>`).join("")}</select>
+ <button class="btn" onclick="startLesson()">Start learning →</button></div>
+ <div class="card"><h3>Weekly study plan</h3><p class="muted">Choose a subject for each day.</p>
+ ${days.map(d=>`<div class="listitem"><b style="width:100px">${d}</b><select onchange="setTimetable('${d}',this.value)" style="flex:1;margin:0">
+ <option value="">Choose subject</option>${subjects.map(s=>`<option ${c.timetable[d]===s?"selected":""}>${esc(s)}</option>`).join("")}</select></div>`).join("")}</div>
+ <div class="card"><h3>AI Learning Tutor ✨</h3><p>Ask a question about a school subject. The tutor can explain, give examples and create practice questions.</p>
+ <label>Your question</label><textarea id="aiQuestion" placeholder="For example: Explain division in simple steps."></textarea>
+ <button class="btn" onclick="askTutor()">Ask the tutor</button><div id="tutorAnswer" class="chatbox">Your tutor is ready when you are.</div>
+ <div class="notice">AI connection: ${db.settings.aiEndpoint?"Backend address saved. Connection still needs testing.":"Not connected yet. Built-in lesson activities are available below."}</div></div>
+ <div id="lessonArea"></div>`;
+}
+function showTopics(){
+ const subject=document.getElementById("learnSubject").value;
+ const topics=curriculum[subject]||["Introduction","Key vocabulary","Practice","Revision"];
+ document.getElementById("learnTopic").innerHTML=topics.map(t=>`<option>${t}</option>`).join("");
+}
+function setTimetable(day,subject){getChild().timetable[day]=subject;saveDB()}
+function startLesson(){
+ const subject=document.getElementById("learnSubject").value;
+ const topic=document.getElementById("learnTopic").value;
+ const lang=getChild().language||"English";
+ const examples={
+  "Division":"Division means sharing a number into equal groups. Example: 12 ÷ 3 = 4 because 12 objects shared equally between 3 groups gives 4 each.",
+  "Multiplication":"Multiplication is repeated addition. Example: 3 × 4 means 4 + 4 + 4 = 12.",
+  "Fractions":"A fraction shows part of a whole. In 1/2, the 2 tells us the whole is split into two equal parts.",
+  "Vocabulary":"Vocabulary means the words we know and use. Learn a new word, say it, and use it in a sentence.",
+  "Reading comprehension":"Read a short passage carefully. Ask: Who is in the story? What happened? Where did it happen? Why?"
+ };
+ const explanation=examples[topic]||`Today we are learning ${topic} in ${subject}. First, think about what you already know. Learn the key idea, look at an example, then try the practice questions.`;
+ document.getElementById("lessonArea").innerHTML=`<div class="card"><div class="eyebrow">${esc(subject)}</div><h2>${esc(topic)}</h2>
+ <p>${esc(explanation)}</p><h3>Try it yourself</h3>
+ <p>1. Explain ${esc(topic)} in your own words.</p><p>2. Give one example.</p>
+ <label>Write your answer</label><textarea id="lessonAnswer" placeholder="Type your answer here..."></textarea>
+ <button class="btn" onclick="saveLesson('${esc(subject)}','${esc(topic)}')">Save my practice</button>
+ <p id="lessonFeedback" class="muted"></p></div>`;
+}
+function saveLesson(subject,topic){
+ const answer=document.getElementById("lessonAnswer").value.trim();
+ if(!answer){alert("Write an answer first.");return}
+ getChild().lessons.push({date:today(),subject,topic,answer});
+ saveDB();document.getElementById("lessonFeedback").textContent="Well done! Your practice has been saved.";
+}
+async function askTutor(){
+ const q=document.getElementById("aiQuestion").value.trim();
+ const out=document.getElementById("tutorAnswer");
+ if(!q){out.textContent="Please type a question first.";return}
+ const endpoint=(db.settings.aiEndpoint||"").trim();
+ if(!endpoint){
+  out.textContent="AI is not connected yet. We can still use the built-in lessons and practice activities. When the secure backend is ready, this tutor will send your question to the AI service.";
+  return;
  }
+ out.textContent="Thinking…";
+ try{
+  const c=getChild();
+  const response=await fetch(endpoint.replace(/\/$/,"")+"/tutor",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question:q,grade:c.grade,language:c.language,subject:"school learning"})
+  });
+  if(!response.ok)throw new Error("The tutor service returned an error.");
+  const data=await response.json();
+  out.textContent=data.answer||data.reply||"The tutor did not return an answer.";
+ }catch(e){out.textContent="We could not reach the AI tutor. Please check the backend connection and try again."}
 }
-function routineGroup(key,title,emoji){
- let arr=child.records[key]||[],done=arr.filter(x=>x.done).length,pct=arr.length?Math.round(done/arr.length*100):0;
- return `<div class="card"><h3>${emoji} ${title}</h3><div class="small">${done} of ${arr.length} completed</div><div class="progress"><div style="width:${pct}%"></div></div>${arr.map((x,i)=>`<div class="checkline ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} onchange="toggleRoutine('${key}',${i},this.checked)"><span class="checktext">${esc(x.text)}</span><button class="secondary" onclick="removeRoutine('${key}',${i})">×</button></div>`).join("")}<label>Add a task</label><div class="row"><input id="task-${key}" placeholder="e.g. Pack school bag"><button class="primary" onclick="addRoutine('${key}')">Add</button></div></div>`;
-}
-function renderRoutine(){
- ensureDaily();
- $("profileBody").innerHTML=`<div class="card"><h2>My Routine</h2><p class="small">Tick each task when you complete it. Your checklist resets for a new day.</p></div>${routineGroup("morning","Morning Routine","☀️")}${routineGroup("evening","Evening Routine","🌙")}`;
-}
-function toggleRoutine(k,i,v){child.records[k][i].done=v;save();renderRoutine()}
-function addRoutine(k){let v=$("task-"+k).value.trim();if(!v)return;child.records[k].push({text:v,done:false});save();renderRoutine()}
-function removeRoutine(k,i){child.records[k].splice(i,1);save();renderRoutine()}
 
-function renderGoals(){
- let a=child.goals||[],done=a.filter(x=>x.done).length;
- $("profileBody").innerHTML=`<div class="card"><h2>Goals & Achievements ⭐</h2><p class="small">Set a goal, break it into achievements and tick each step when completed.</p><div class="big">${done}/${a.length}</div><div class="small">Achievements completed</div><div class="progress"><div style="width:${a.length?done/a.length*100:0}%"></div></div><label>Goal or achievement</label><input id="goalText" placeholder="e.g. Learn my multiplication tables"><label>Reward (optional)</label><input id="goalReward" placeholder="e.g. Parent decides"><button class="primary" onclick="addGoal()">Add goal</button></div><div class="card"><h3>My goals</h3>${a.map((x,i)=>`<div class="checkline ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} onchange="toggleGoal(${i},this.checked)"><span class="checktext"><strong>${esc(x.text)}</strong><br><small>${esc(x.reward||"Keep practising!")}</small></span><button class="secondary" onclick="removeGoal(${i})">×</button></div>`).join("")||'<p class="small">No goals yet. Add your first goal above.</p>'}</div>`;
+/* QUR'AN JOURNEY */
+const surahs=["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+function quranHTML(c){
+ const entries=Object.entries(c.quran);
+ return `<div class="card"><h3>My surah progress</h3><p>${entries.filter(x=>x[1]==="memorised").length} memorised · ${entries.filter(x=>x[1]==="learning").length} learning</p>
+ <input id="surahSearch" placeholder="Search a surah" oninput="filterSurahs()"></div>
+ <div class="card" id="surahList">${surahs.map((s,i)=>`<div class="listitem surah" data-name="${s.toLowerCase()}"><span style="flex:1">${i+1}. ${s}</span>
+ <select onchange="setSurah('${s}',this.value)" style="width:140px;margin:0">
+ <option value="">Not started</option><option value="learning" ${c.quran[s]==="learning"?"selected":""}>Learning</option>
+ <option value="memorised" ${c.quran[s]==="memorised"?"selected":""}>Memorised</option></select></div>`).join("")}</div>
+ <div class="card"><h3>Revision log</h3><input id="revisionNote" placeholder="What did you revise today?">
+ <button class="btn small" onclick="addRevision()">Save revision</button>
+ ${c.revision.map(r=>`<p>• ${esc(r.date)} — ${esc(r.note)}</p>`).join("")}</div>`;
 }
-function addGoal(){let t=$("goalText").value.trim();if(!t)return;child.goals.push({text:t,reward:$("goalReward").value.trim(),done:false});save();renderGoals()}
-function toggleGoal(i,v){child.goals[i].done=v;save();renderGoals()}
-function removeGoal(i){child.goals.splice(i,1);save();renderGoals()}
+function filterSurahs(){
+ const q=document.getElementById("surahSearch").value.toLowerCase();
+ document.querySelectorAll(".surah").forEach(x=>x.style.display=x.dataset.name.includes(q)?"flex":"none");
+}
+function setSurah(s,v){getChild().quran[s]=v;saveDB()}
+function addRevision(){const n=document.getElementById("revisionNote").value.trim();if(n){getChild().revision.unshift({date:today(),note:n});saveDB();openSection("quran")}}
 
-function renderLearning(){
- child.timetable=child.timetable||{school:{},madrasa:{}};
- child.lessons=child.lessons||{school:[],madrasa:[]};
- let type=subtab;
- $("profileBody").innerHTML=`<div class="tabs"><button class="${type==="school"?"active":""}" onclick="learningTab('school')">🏫 School Academy</button><button class="${type==="madrasa"?"active":""}" onclick="learningTab('madrasa')">🕌 Madrasa Academy</button></div>
- <div class="card"><h2>Learning profile</h2><label>School name (optional)</label><input id="schoolName" value="${esc(child.school)}" placeholder="School name"><label>Class / Grade</label><input id="grade" value="${esc(child.grade)}" placeholder="e.g. Primary 4"><label>Language of instruction</label><input id="language" value="${esc(child.language)}" placeholder="e.g. French or English"><button class="primary" onclick="saveSchool()">Save profile details</button></div>
- <div class="card"><h2>${type==="school"?"📚 School subjects":"📖 Madrasa subjects"}</h2><p class="small">Add the subjects this child studies. Then create a weekly timetable.</p><label>New subject</label><div class="row"><input id="subjectInput" placeholder="e.g. Mathematics"><button class="primary" onclick="addSubject('${type}')">Add subject</button></div><div id="subjects">${subjectHTML(type)}</div></div>
- <div class="card"><h2>Weekly timetable</h2><p class="small">Choose what to study on each day.</p>${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d=>`<div class="item"><div class="item-main"><strong>${d}</strong><br><span class="small">${esc(child.timetable[type][d]||"No subject scheduled")}</span></div><button class="secondary" onclick="editSchedule('${type}','${d}')">Set</button></div>`).join("")}</div>
- <div class="card"><h2>Lessons & practice</h2><p class="small">Create a lesson with teaching notes, examples, exercises and a quiz question.</p><label>Subject</label><select id="lessonSubject">${(type==="school"?child.subjects:child.madrasaSubjects).map(s=>`<option>${esc(s)}</option>`).join("")}</select><label>Lesson title</label><input id="lessonTitle" placeholder="e.g. Division with remainders"><label>Lesson – what should the child learn?</label><textarea id="lessonText" placeholder="Explain the idea in simple steps..."></textarea><label>Examples</label><textarea id="lessonExamples" placeholder="Write examples to demonstrate..."></textarea><label>Exercises</label><textarea id="lessonExercises" placeholder="Add practice questions..."></textarea><label>Quiz question</label><input id="quizQuestion" placeholder="Write a question to test understanding"><label>Quiz answer (for parent)</label><input id="quizAnswer" placeholder="Correct answer"><button class="primary" onclick="addLesson('${type}')">Save lesson</button></div>
- <div id="lessonList">${lessonHTML(type)}</div>`;
+/* PRAYER TRACKER */
+const prayerNames=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+function prayersHTML(c){
+ const day=c.prayers[today()]||{};
+ return `<div class="card"><h3>Today's salah</h3><p>${today()}</p>
+ ${prayerNames.map(p=>`<div class="listitem"><span style="flex:1">${p}</span>
+ <select onchange="setPrayer('${p}',this.value)" style="width:145px;margin:0">
+ <option value="">Not recorded</option><option value="prayed" ${day[p]==="prayed"?"selected":""}>Prayed ✓</option>
+ <option value="missed" ${day[p]==="missed"?"selected":""}>Not yet</option></select></div>`).join("")}
+ <div class="progress"><span style="width:${prayerNames.filter(p=>day[p]==="prayed").length*20}%"></span></div>
+ <p>${prayerNames.filter(p=>day[p]==="prayed").length} of 5 prayers recorded as prayed.</p></div>
+ <div class="card"><h3>Prayer times</h3><p>Location: ${esc(db.settings.location||"Not set")}</p>
+ <p id="prayerTimeResult">Prayer times need a location and a working prayer-time service. You can set your location in Family Settings.</p>
+ <button class="btn secondary small" onclick="loadPrayerTimes()">Try to load prayer times</button></div>`;
 }
-function learningTab(t){subtab=t;renderLearning()}
-function subjectHTML(t){let a=t==="school"?child.subjects:child.madrasaSubjects;return a.map((s,i)=>`<div class="item"><span>${esc(s)}</span><button class="secondary" onclick="deleteSubject('${t}',${i})">Remove</button></div>`).join("")||'<p class="small">No subjects added yet.</p>'}
-function addSubject(t){let v=$("subjectInput").value.trim();if(!v)return;(t==="school"?child.subjects:child.madrasaSubjects).push(v);save();renderLearning()}
-function deleteSubject(t,i){(t==="school"?child.subjects:child.madrasaSubjects).splice(i,1);save();renderLearning()}
-function saveSchool(){child.school=$("schoolName").value;child.grade=$("grade").value;child.language=$("language").value;save();openProfile(child.id);openSection("learning")}
-function editSchedule(t,d){let subjects=t==="school"?child.subjects:child.madrasaSubjects;if(!subjects.length)return alert("Add a subject first.");let chosen=prompt("Subject for "+d+":\n"+subjects.join(", "),child.timetable[t][d]||"");if(chosen===null)return;if(chosen&&!subjects.includes(chosen))return alert("Please choose a subject from your subject list.");child.timetable[t][d]=chosen;save();renderLearning()}
-function addLesson(t){
- let title=$("lessonTitle").value.trim();if(!title)return alert("Please enter a lesson title.");
- child.lessons[t].push({subject:$("lessonSubject").value,title,text:$("lessonText").value,examples:$("lessonExamples").value,exercises:$("lessonExercises").value,question:$("quizQuestion").value,answer:$("quizAnswer").value,completed:false,mastered:false});
- save();renderLearning();
+function setPrayer(p,v){const c=getChild();c.prayers[today()]||={};c.prayers[today()][p]=v;saveDB();openSection("prayers")}
+async function loadPrayerTimes(){
+ const loc=db.settings.location;
+ const out=document.getElementById("prayerTimeResult");
+ if(!loc){out.textContent="Please set a city and country in Family Settings first.";return}
+ out.textContent="Looking up prayer times…";
+ try{
+  const url="https://api.aladhan.com/v1/timingsByCity/"+today()+"?city="+encodeURIComponent(loc.split(",")[0])+"&country="+encodeURIComponent(loc.split(",").slice(1).join(",").trim()||"Belgium")+"&method=3";
+  const r=await fetch(url);const j=await r.json();
+  if(j.code!==200)throw new Error();
+  const t=j.data.timings;
+  out.textContent=prayerNames.map(p=>p+": "+t[p]).join(" · ");
+ }catch(e){out.textContent="Prayer times could not be loaded. Check the location and internet connection, or use a trusted local prayer timetable."}
 }
-function lessonHTML(t){
- let a=child.lessons[t]||[];
- return `<div class="card"><h2>My lessons</h2>${a.map((x,i)=>`<div class="card"><span class="pill">${esc(x.subject)}</span><h3>${esc(x.title)}</h3><p><strong>Lesson</strong><br>${esc(x.text||"No teaching notes added yet.")}</p><p><strong>Examples</strong><br>${esc(x.examples||"No examples added yet.")}</p><p><strong>Exercises</strong><br>${esc(x.exercises||"No exercises added yet.")}</p>${x.question?`<p><strong>Quiz:</strong> ${esc(x.question)}</p><details><summary>Show parent answer</summary><p>${esc(x.answer)}</p></details>`:""}<div class="checkline"><input type="checkbox" ${x.completed?"checked":""} onchange="lessonStatus('${t}',${i},'completed',this.checked)"><span>Lesson completed</span></div><div class="checkline"><input type="checkbox" ${x.mastered?"checked":""} onchange="lessonStatus('${t}',${i},'mastered',this.checked)"><span>Child has mastered this lesson</span></div><button class="secondary danger" onclick="deleteLesson('${t}',${i})">Remove lesson</button></div>`).join("")||'<p class="small">No lessons created yet. Add the first lesson above.</p>'}</div>`;
+function getPrayerLocation(){
+ if(!navigator.geolocation){alert("Location access is not available in this browser.");return}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  document.getElementById("location").value=pos.coords.latitude.toFixed(4)+","+pos.coords.longitude.toFixed(4);
+  alert("Coordinates added. Press Save location.");
+ },()=>alert("Location permission was not granted. You can enter your city manually."));
 }
-function lessonStatus(t,i,k,v){child.lessons[t][i][k]=v;save();renderLearning()}
-function deleteLesson(t,i){child.lessons[t].splice(i,1);save();renderLearning()}
 
-function renderQuran(){
- child.quran=child.quran||{};child.revision=child.revision||[];
- let memorised=surahs.filter(s=>child.quran[s]==="memorised").length,progress=surahs.filter(s=>child.quran[s]==="progress").length;
- $("profileBody").innerHTML=`<div class="card"><h2>My Qur'an Journey 📖</h2><p class="small">Track memorisation and revision. A parent can check and verify progress.</p><div class="grid"><div><div class="big">${memorised}</div><div class="small">Memorised surahs</div></div><div><div class="big">${progress}</div><div class="small">In progress</div></div><div><div class="big">${114-memorised-progress}</div><div class="small">Not started</div></div></div><div class="progress"><div style="width:${memorised/114*100}%"></div></div></div>
- <div class="card"><h3>Surah memorisation tracker</h3><label>Find a surah</label><input id="surahSearch" placeholder="Search surah..." oninput="filterSurahs()"><div id="surahList">${surahHTML()}</div></div>
- <div class="card"><h3>Daily Muraja'ah / Revision</h3><label>Surah revised</label><select id="revisionSurah">${surahs.map(s=>`<option>${esc(s)}</option>`).join("")}</select><label>Revision notes</label><input id="revisionNote" placeholder="e.g. Revised first 10 ayat"><button class="primary" onclick="addRevision()">Save revision</button><div>${child.revision.map((x,i)=>`<div class="item"><div class="item-main"><strong>${esc(x.surah)}</strong><br><small>${esc(x.note)} · ${esc(x.date)}</small></div><button class="secondary" onclick="deleteRevision(${i})">×</button></div>`).join("")||'<p class="small">No revision records yet.</p>'}</div></div>`;
+/* PERSONAL CARE */
+const careTopics=["Brush teeth morning and evening","Wash hands before eating","Wash face and keep clean","Wear clean clothes","Keep nails clean","Drink water during the day"];
+function careHTML(c){
+ const done=c.careChecks[today()]||[];
+ return `<div class="card"><h3>My daily care checklist</h3><p>Healthy habits help us care for our bodies.</p>
+ ${careTopics.map((t,i)=>`<div class="listitem"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="setCare(${i},this.checked)"><span>${t}</span></div>`).join("")}
+ <p>${done.length} of ${careTopics.length} habits completed today.</p></div>`;
 }
-function surahHTML(filter=""){return surahs.filter(s=>s.toLowerCase().includes(filter.toLowerCase())).map(s=>`<div class="item"><div class="item-main"><strong>${esc(s)}</strong><br><span class="small">${child.quran[s]||"Not started"}</span></div><select style="max-width:145px;margin:0" onchange="setSurah('${s.replace(/'/g,"\\'")}',this.value)"><option value="not" ${!child.quran[s]?"selected":""}>Not started</option><option value="progress" ${child.quran[s]==="progress"?"selected":""}>In progress</option><option value="memorised" ${child.quran[s]==="memorised"?"selected":""}>Memorised</option></select></div>`).join("")}
-function filterSurahs(){ $("surahList").innerHTML=surahHTML($("surahSearch").value)}
-function setSurah(s,v){if(v==="not")delete child.quran[s];else child.quran[s]=v;save();renderQuran()}
-function addRevision(){let s=$("revisionSurah").value,n=$("revisionNote").value.trim();child.revision.push({surah:s,note:n,date:today()});save();renderQuran()}
-function deleteRevision(i){child.revision.splice(i,1);save();renderQuran()}
+function setCare(i,v){const c=getChild();c.careChecks[today()]||=[];const a=c.careChecks[today()];if(v&&!a.includes(i))a.push(i);if(!v)c.careChecks[today()]=a.filter(x=>x!==i);saveDB();openSection("care")}
 
-function renderPrayers(){
- child.prayers=child.prayers||{};child.prayerTimes=child.prayerTimes||{};
- let todayKey=today();child.prayers[todayKey]=child.prayers[todayKey]||{};
- let prayers=["Fajr","Dhuhr","Asr","Maghrib","Isha"],done=prayers.filter(p=>child.prayers[todayKey][p]==="prayed").length;
- $("profileBody").innerHTML=`<div class="card"><h2>My Prayer Tracker 🕌</h2><p class="small">Five daily prayers. Parent can enter the local prayer timetable. Children mark their prayer status each day.</p><div class="big">${done}/5</div><div class="small">Prayers marked as prayed today</div><div class="progress"><div style="width:${done*20}%"></div></div></div>
- <div class="card"><h3>Today's prayer times</h3><p class="small">Enter verified local prayer times. These times are not calculated automatically in this version.</p>${prayers.map(p=>`<div class="row"><strong>${p}</strong><input type="time" aria-label="${p} time" id="time-${p}" value="${child.prayerTimes[p]||""}"></div>`).join("")}<button class="primary" onclick="savePrayerTimes()">Save prayer times</button></div>
- <div class="card"><h3>Did I pray?</h3>${prayers.map(p=>`<div class="item"><div class="item-main"><strong>${p}</strong><br><span class="small">${child.prayerTimes[p]||"Time not entered"}</span></div><select style="max-width:145px;margin:0" onchange="setPrayer('${p}',this.value)"><option value="unset" ${!child.prayers[todayKey][p]?"selected":""}>Choose status</option><option value="prayed" ${child.prayers[todayKey][p]==="prayed"?"selected":""}>I prayed ✓</option><option value="not" ${child.prayers[todayKey][p]==="not"?"selected":""}>Not prayed</option></select></div>`).join("")}</div>
- <div class="card"><h3>Prayer tracker reminder</h3><p>Prayer is an important part of a Muslim's daily life. Try to prepare before the prayer time, make wudu and pray with care and attention.</p></div>`;
+/* NEEDS */
+function needsHTML(c){
+ return `<div class="card"><h3>Things I need</h3><div class="row"><input id="needNew" placeholder="Add something" style="flex:1"><button class="btn small" onclick="addNeed()">Add</button></div>
+ ${c.needs.map((n,i)=>`<div class="listitem"><input type="checkbox" ${n.done?"checked":""} onchange="toggleNeed(${i},this.checked)"><span style="flex:1">${esc(n.text)}</span><button class="btn danger small" onclick="deleteNeed(${i})">×</button></div>`).join("")||"<p>Your list is empty.</p>"}</div>`;
 }
-function savePrayerTimes(){["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>child.prayerTimes[p]=$("time-"+p).value);save();renderPrayers()}
-function setPrayer(p,v){let k=today();child.prayers[k]=child.prayers[k]||{};if(v==="unset")delete child.prayers[k][p];else child.prayers[k][p]=v;save();renderPrayers()}
+function addNeed(){const v=document.getElementById("needNew").value.trim();if(v){getChild().needs.push({text:v,done:false});saveDB();openSection("needs")}}
+function toggleNeed(i,v){getChild().needs[i].done=v;saveDB()}
+function deleteNeed(i){getChild().needs.splice(i,1);saveDB();openSection("needs")}
 
-function renderCare(){
- child.careChecks=child.careChecks||{};
- $("profileBody").innerHTML=`<div class="card"><h2>Personal Care 🧼</h2><p class="small">Learn why caring for your body matters and practise healthy habits.</p></div>${careInfo.map((x,i)=>`<div class="card"><h3>${esc(x[0])}</h3><p><strong>Why it matters</strong><br>${esc(x[1])}</p><p><strong>How to do it</strong><br>${esc(x[2])}</p><div class="checkline"><input type="checkbox" ${child.careChecks[today()+"-"+i]?"checked":""} onchange="careCheck(${i},this.checked)"><span>I've completed this today</span></div></div>`).join("")}`;
+/* MONEY */
+function moneyHTML(c){
+ const fmt=v=>{try{return new Intl.NumberFormat(undefined,{style:"currency",currency:db.settings.currency||"EUR"}).format(Number(v)||0)}catch(e){return (Number(v)||0)+" "+db.settings.currency}};
+ const earned=c.rewards.reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const spent=c.spending.reduce((a,x)=>a+(Number(x.amount)||0),0);
+ return `<div class="grid"><div class="card"><p>Rewards</p><h2>${fmt(earned)}</h2></div><div class="card"><p>Spending</p><h2>${fmt(spent)}</h2></div><div class="card"><p>Balance</p><h2>${fmt(earned-spent)}</h2></div></div>
+ <div class="card"><h3>Add a reward</h3><input id="rewardReason" placeholder="Reason"><input id="rewardAmount" type="number" min="0" step="0.01" placeholder="Amount">
+ <button class="btn small" onclick="addMoney('reward')">Save reward</button></div>
+ <div class="card"><h3>Record spending</h3><input id="spendReason" placeholder="What was bought?"><input id="spendAmount" type="number" min="0" step="0.01" placeholder="Amount">
+ <button class="btn small" onclick="addMoney('spend')">Save spending</button></div>
+ <div class="card"><h3>Transactions</h3>
+ ${c.rewards.map(x=>`<p>＋ ${esc(x.reason)} — ${fmt(x.amount)}</p>`).join("")}
+ ${c.spending.map(x=>`<p>− ${esc(x.reason)} — ${fmt(x.amount)}</p>`).join("")||"<p>No transactions yet.</p>"}</div>`;
 }
-function careCheck(i,v){child.careChecks[today()+"-"+i]=v;save();renderCare()}
+function addMoney(type){
+ const c=getChild(),reason=document.getElementById(type==="reward"?"rewardReason":"spendReason").value.trim();
+ const amount=Number(document.getElementById(type==="reward"?"rewardAmount":"spendAmount").value);
+ if(!reason||!Number.isFinite(amount)||amount<=0){alert("Enter a reason and a valid amount.");return}
+ (type==="reward"?c.rewards:c.spending).push({reason,amount,date:today()});saveDB();openSection("money");
+}
 
-function renderNeeds(){
- child.needs=child.needs||[];
- $("profileBody").innerHTML=`<div class="card"><h2>My Needs & Shopping 🛍️</h2><label>Item needed</label><input id="needText" placeholder="e.g. School shoes"><button class="primary" onclick="addNeed()">Add to my list</button></div><div class="card"><h3>Shopping list</h3>${child.needs.map((x,i)=>`<div class="checkline ${x.bought?"done":""}"><input type="checkbox" ${x.bought?"checked":""} onchange="needBought(${i},this.checked)"><span class="checktext">${esc(x.text)} ${x.bought?"· Bought":""}</span><button class="secondary" onclick="removeNeed(${i})">Remove</button></div>`).join("")||'<p class="small">Nothing on the list yet.</p>'}</div>`;
+/* SETTINGS */
+function renderSettings(){
+ document.getElementById("familyTheme").value=db.settings.theme||"sage";
+ document.getElementById("currency").value=db.settings.currency||"EUR";
+ document.getElementById("location").value=db.settings.location||"";
+ document.getElementById("aiEndpoint").value=db.settings.aiEndpoint||"";
+ updateAIStatus();
+ document.getElementById("settingsChildren").innerHTML=db.children.map(c=>`
+ <div class="listitem"><span style="flex:1"><b>${esc(c.name)}</b><br><span class="muted">${esc(c.grade||"Class not set")}</span></span>
+ <button class="btn secondary small" onclick="editChild('${c.id}')">Edit</button>
+ <button class="btn danger small" onclick="deleteChild('${c.id}')">×</button></div>`).join("")||"<p>No children added yet.</p>";
 }
-function addNeed(){let t=$("needText").value.trim();if(!t)return;child.needs.push({text:t,bought:false});save();renderNeeds()}
-function needBought(i,v){child.needs[i].bought=v;save();renderNeeds()}
-function removeNeed(i){child.needs.splice(i,1);save();renderNeeds()}
+function updateAIStatus(){
+ const el=document.getElementById("aiStatus");if(el)el.textContent=db.settings.aiEndpoint?"Backend URL saved. It must be tested before use.":"AI connection has not been configured.";
+}
+function saveLocation(){db.settings.location=document.getElementById("location").value.trim();saveDB();alert("Location saved.");}
+function editChild(id){
+ editingChildId=id||null;
+ const c=id?db.children.find(x=>x.id===id):null;
+ document.getElementById("childEditor").style.display="block";
+ document.getElementById("childName").value=c?.name||"";
+ document.getElementById("childAge").value=c?.age||"";
+ document.getElementById("childSchool").value=c?.school||"";
+ document.getElementById("childGrade").value=c?.grade||"";
+ document.getElementById("childLanguage").value=c?.language||"French";
+ document.getElementById("childTheme").value=c?.theme||"sage";
+}
+function cancelChildEdit(){editingChildId=null;document.getElementById("childEditor").style.display="none"}
+function saveChild(){
+ const name=document.getElementById("childName").value.trim();
+ if(!name){alert("Please enter the child's name.");return}
+ const values={name,age:document.getElementById("childAge").value,
+ school:document.getElementById("childSchool").value.trim(),
+ grade:document.getElementById("childGrade").value.trim(),
+ language:document.getElementById("childLanguage").value,
+ theme:document.getElementById("childTheme").value};
+ if(editingChildId){
+  Object.assign(db.children.find(c=>c.id===editingChildId),values);
+ }else{
+  const c={...values};ensureChild(c);db.children.push(c);
+ }
+ saveDB();cancelChildEdit();renderSettings();renderChildren();
+}
+function deleteChild(id){
+ if(!confirm("Delete this child's profile and its saved information?"))return;
+ db.children=db.children.filter(c=>c.id!==id);saveDB();renderSettings();renderChildren();
+}
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="my-family-hub-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href);
+}
+function restoreBackup(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!restored||!Array.isArray(restored.children))throw new Error();
+   if(!confirm("Replace the current family data with this backup?"))return;
+   db={...defaultDB,...restored,settings:{...defaultDB.settings,...(restored.settings||{})}};
+   db.children.forEach(ensureChild);saveDB();applyTheme();renderSettings();renderChildren();
+   alert("Backup restored.");
+  }catch(e){alert("This backup file could not be read.")}
+ };
+ reader.readAsText(file);
+}
 
-function renderMoney(){
- child.rewards=child.rewards||[];child.spending=child.spending||[];
- let paid=child.rewards.filter(x=>x.paid).reduce((a,x)=>a+Number(x.amount),0),owed=child.rewards.filter(x=>!x.paid).reduce((a,x)=>a+Number(x.amount),0),spent=child.spending.reduce((a,x)=>a+Number(x.amount),0),balance=paid-spent;
- $("profileBody").innerHTML=`<div class="card"><h2>Money & Savings 💰</h2><div class="grid"><div><div class="small">Available balance</div><div class="big">€${balance.toFixed(2)}</div></div><div><div class="small">Money owed</div><div class="big">€${owed.toFixed(2)}</div></div></div></div>
- <div class="card"><h3>Give a reward</h3><label>Reason for reward</label><input id="rewardReason" placeholder="e.g. Completed a goal"><label>Amount (€)</label><input id="rewardAmount" type="number" min="0" step=".01"><label>Payment status</label><select id="rewardPaid"><option value="yes">Paid now</option><option value="no">Owed / not paid yet</option></select><button class="primary" onclick="addReward()">Save reward</button></div>
- <div class="card"><h3>Record spending</h3><label>What did you buy?</label><input id="spendReason" placeholder="Item or reason"><label>Amount (€)</label><input id="spendAmount" type="number" min="0" step=".01"><button class="primary" onclick="addSpend()">Record spending</button></div>
- <div class="card"><h3>Rewards history</h3>${child.rewards.map((x,i)=>`<div class="item"><div class="item-main"><strong>${esc(x.reason)}</strong><br>€${Number(x.amount).toFixed(2)}<br><small>${x.paid?"Paid":"Still owed"}</small></div>${x.paid?"":`<button class="secondary" onclick="payReward(${i})">Mark paid</button>`}</div>`).join("")||'<p class="small">No rewards yet.</p>'}</div>
- <div class="card"><h3>Spending history</h3>${child.spending.map(x=>`<div class="item"><span>${esc(x.reason)}</span><strong>€${Number(x.amount).toFixed(2)}</strong></div>`).join("")||'<p class="small">No spending recorded.</p>'}</div>`;
+function saveSetting(key,value){db.settings[key]=value;saveDB();if(key==="aiEndpoint")updateAIStatus()}
+function init(){
+ db.children.forEach(ensureChild);
+ saveDB();applyTheme();
+ document.getElementById("greeting").textContent="Welcome to your family hub.";
 }
-function addReward(){let r=$("rewardReason").value.trim(),a=Number($("rewardAmount").value);if(!r||a<=0)return alert("Enter a reason and a valid amount.");child.rewards.push({reason:r,amount:a,paid:$("rewardPaid").value==="yes"});save();renderMoney()}
-function addSpend(){let r=$("spendReason").value.trim(),a=Number($("spendAmount").value);let bal=child.rewards.filter(x=>x.paid).reduce((n,x)=>n+Number(x.amount),0)-child.spending.reduce((n,x)=>n+Number(x.amount),0);if(!r||a<=0)return alert("Enter an item and valid amount.");if(a>bal)return alert("This is more than the available balance.");child.spending.push({reason:r,amount:a});save();renderMoney()}
-function payReward(i){child.rewards[i].paid=true;save();renderMoney()}
-
-function applyTheme(v){
- let t={sage:["#f5f4ed","#fffefa","#35463b","#718879","#e6eee6"],cream:["#f8f2e8","#fffdf8","#514638","#a58b6a","#efe5d6"],pink:["#fbf1f4","#fffafd","#563d48","#c58da5","#f5e1e9"],red:["#f8f0ed","#fffaf8","#563b35","#a96d5d","#f0dfd8"],green:["#eff5ee","#fbfff9","#304635","#638c68","#dcebdd"]}[v]||["#f5f4ed","#fffefa","#35463b","#718879","#e6eee6"];
- ["--bg","--card","--ink","--green","--soft"].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));
-}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="my-family-hub-backup.json";a.click();URL.revokeObjectURL(u)}
-
-function setupHome(){
- let i=day(),m=[["You are growing every day 🌱","Every small effort matters. Today is another chance to learn, practise and become better."],["You can learn new things","Be curious, be brave and keep practising."],["Small steps make a difference","One kind action or one new skill can make today meaningful."]][i%3];
- let b=brainFacts[i%brainFacts.length],e=emotions[i%emotions.length],c=challenges[i%challenges.length],v=moves[i%moves.length];
- $("homeMessage").textContent=m[0];$("homeWisdom").textContent=m[1];$("brainTitle").textContent=b[0];$("brainText").textContent=b[1];$("brainTip").textContent=b[2];$("emotionTitle").textContent=e[0];$("emotionText").textContent=e[1];$("reflection").textContent=e[2];$("challengeTitle").textContent=c[0];$("challengeText").textContent=c[1];$("moveTitle").textContent=v[0];$("moveText").textContent=v[1];
- $("challengeChild").innerHTML='<option value="">Everyone</option>'+db.children.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
- challengeForChild();
-}
-function challengeForChild(){let c=db.children.find(x=>x.id===$("challengeChild").value);$("challengeLevel").textContent=c?`Challenge selected for ${c.name}, age ${c.age||"not set"}. Adjust the challenge to their ability.`:"A shared family challenge. Choose a child to personalise the activity."; }
-function startTimer(){if(timerRun)return;timerRun=setInterval(()=>{timerLeft--;drawTimer();if(timerLeft<=0){pauseTimer();alert("Time is up! Well done for trying 🌟")}},1000)}
-function pauseTimer(){clearInterval(timerRun);timerRun=null}
-function resetTimer(){pauseTimer();timerLeft=Number($("timerChoice").value);drawTimer()}
-function drawTimer(){$("timer").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0")}
-function finishChallenge(){pauseTimer();alert("Well done! Every effort helps your brain learn 🌱");resetTimer()}
-$("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-applyTheme(db.theme||"sage");setupHome();renderChildren();drawTimer();
+init();
 </script>
 </body>
 </html>
