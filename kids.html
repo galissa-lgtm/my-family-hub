@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Star Day</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#eef6ff;color:#1f2a44;padding:12px 16px 90px;max-width:520px;margin:auto}
+h1,h2,h3{margin:8px 0}
+.card{background:#fff;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0001}
+button,input,select{font:inherit;border-radius:12px;border:2px solid #cfdcf0;padding:9px 12px;background:#fff;color:inherit}
+button{cursor:pointer;font-weight:600}
+.main{background:#5b5bd6;border-color:#5b5bd6;color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task{display:flex;width:100%;text-align:left;margin:6px 0;gap:10px;align-items:center}
+.task.done{background:#dcf7e3;border-color:#7ccf92}
+.center{text-align:center}
+small{color:#5d6984}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #dde;justify-content:center}
+nav button{border:0;flex:1;max-width:100px;font-size:12px;padding:8px 2px}
+nav button.on{color:#5b5bd6;background:#eeeefe}
+nav span{display:block;font-size:22px}
+#buddy{width:180px;height:180px;image-rendering:pixelated;cursor:pointer}
+#buddy.hop{animation:hop .5s 3}
+@keyframes hop{50%{transform:translateY(-14px)}}
+#bubble{font-size:19px;font-weight:700;min-height:56px}
+textarea{width:100%;min-height:150px;font:inherit;border-radius:12px;padding:8px}
+</style>
+</head>
+<body>
+<div class="row" id="kids"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const KEY='mystarday_v1';
+const PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+const SURAHS=['Al-Fatiha','An-Nas','Al-Falaq','Al-Ikhlas','Al-Masad','An-Nasr','Al-Kafirun','Al-Kawthar','Al-Maun','Quraysh','Al-Fil','Al-Humazah','Al-Asr','At-Takathur','Al-Qariah','Al-Adiyat','Az-Zalzalah','Al-Bayyinah','Al-Qadr','Al-Alaq','At-Tin','Ash-Sharh','Ad-Duha','Al-Layl','Ash-Shams','Al-Balad','Al-Fajr','Al-Ghashiyah','Al-Ala','At-Tariq','Al-Buruj','Al-Inshiqaq','Al-Mutaffifin','Al-Infitar','At-Takwir','Abasa','An-Naziat','An-Naba'];
+const GAPS=[1,3,7,14,30];
+const DEF={routine:['07:00 Wake up and make your bed','07:15 Wash face and get dressed','07:30 Breakfast','16:30 Snack and rest','17:00 Homework time','18:00 Play time','19:00 Help set the table','19:30 Tidy your toys','20:30 Bedtime'],
+chores:['Put dirty clothes in the basket','Clear your plate','Tidy your room','Help someone kindly'],
+clean:['Brush teeth in the morning','Brush teeth at night','Shower or wash body','Brush or comb hair','Wash hands before eating','Clean underwear and clothes'],
+weekly:['Friday: cut and clean nails','Friday: wash hair'],
+school:['Homework in the bag','Books and pencil case packed','Clothes ready','Shoes ready','Water bottle and lunch box','Sports clothes if needed']};
+let S={kids:[{name:'My child',q:{},done:{}}],cur:0,lists:DEF,times:{},city:'Liege',country:'Belgium',pin:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+let tab='home',unlocked=false,timer=null,left=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kid=()=>S.kids[S.cur]||S.kids[0];
+const today=()=>kid().done[day()]=kid().done[day()]||{};
+const stars=()=>Object.values(kid().done).reduce((a,d)=>a+Object.values(d).filter(Boolean).length,0);
+
+function say(t){
+  if($('bubble'))$('bubble').textContent=t;
+  const b=$('buddy');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}
+  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.pitch=1.6;speechSynthesis.speak(u)}
+}
+function praise(){const n=kid().name,m=[`${n}, you are special!`,`${n}, you are capable of great things!`,`I believe in you, ${n}!`,`Mistakes help you learn. Try again!`,`Your kind heart makes our home happy.`,`Bismillah! You can do this, ${n}!`,`You have ${stars()} stars. Amazing!`];say(m[Math.random()*m.length|0])}
+// Original pixel buddy: a little star
+function draw(){
+  const c=$('buddy').getContext('2d'),p=['.....YY.....','.....YY.....','....YYYY....','YYYYYYYYYYYY','.YYYYYYYYYY.','..YKYYYYKY..','..PYYYYYYP..','..YYKKKKYY..','..YYYYYYYY..','.YYYY..YYYY.','.YYY....YYY.','.YY......YY.'];
+  const col={Y:'#ffc83d',K:'#2b2b45',P:'#ff8fa3'};
+  p.forEach((r,y)=>[...r].forEach((v,x)=>{if(col[v]){c.fillStyle=col[v];c.fillRect(x,y,1,1)}}));
+}
+async function parrot(btn){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true}),r=new MediaRecorder(s),parts=[];
+    r.ondataavailable=e=>parts.push(e.data);
+    r.onstop=()=>{s.getTracks().forEach(t=>t.stop());const a=new Audio(URL.createObjectURL(new Blob(parts,{type:r.mimeType})));a.preservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=1.5;a.play();btn.textContent='🎤 Talk to me'};
+    r.start();btn.textContent='👂 Listening...';setTimeout(()=>r.stop(),4000);
+  }catch(e){say('Please ask a grown up to allow the microphone.')}
+}
+const item=(id,text)=>`<button class="task ${today()[id]?'done':''}" data-id="${esc(id)}"><span>${today()[id]?'⭐':'⬜'}</span><span>${esc(text)}</span></button>`;
+const list=(k,title)=>`<div class="card"><h3>${title}</h3>${S.lists[k].map(t=>item(k+':'+t,t)).join('')}</div>`;
+
+const views={
+home:()=>`<div class="card center"><canvas id="buddy" width="12" height="12" aria-label="Star buddy"></canvas><div id="bubble">Salaam ${esc(kid().name)}! Tap me!</div><div class="row" style="justify-content:center"><button class="main" id="praise">💛 Cheer me</button><button id="talk">🎤 Talk to me</button></div><h2>⭐ ${stars()} stars</h2></div>`,
+day:()=>list('routine','🕒 My day')+`<div class="card center"><h3>Timer</h3><div class="row" style="justify-content:center"><button data-min="30">📚 Homework 30</button><button data-min="45">⚽ Play 45</button></div><h2 id="clock"></h2></div>`+list('chores','🧹 My chores')+list('clean','🫧 Clean me')+(new Date().getDay()===5?list('weekly','💅 Friday care'):'<p><small>Nails and hair wash list appears on Friday.</small></p>')+([5,6].includes(new Date().getDay())?'<p><small>School bag list appears Sunday to Thursday.</small></p>':list('school','🎒 Ready for tomorrow (tonight)')),
+pray:()=>`<div class="card"><h3>🕌 My prayers</h3>${PRAYERS.map(p=>item('pray:'+p,p+'  '+(S.times[p]||'(parent: set time)'))).join('')}<small>Reminders ring only while this app is open.</small></div>`,
+quran:()=>{const q=kid().q,names=Object.keys(q),due=names.filter(n=>q[n].known&&q[n].due<=day());
+return `<div class="card"><h3>📖 Add a surah to memorise</h3><div class="row"><select id="surah">${SURAHS.filter(s=>!q[s]).map(s=>`<option>${s}</option>`).join('')}</select><button class="main" id="addS">Add</button></div></div>
+<div class="card"><h3>🔁 Test today</h3>${due.length?due.map(n=>`<p><b>${n}</b><br><small>Recite to a grown-up without looking.</small></p><div class="row"><button data-pass="${n}">✅ Passed</button><button data-fail="${n}">💪 More practice</button></div>`).join(''):'<p>Nothing to test today.</p>'}</div>
+<div class="card"><h3>My journey: ${names.filter(n=>q[n].known).length} memorised</h3>${names.map(n=>`<p><b>${n}</b> ${q[n].known?`🌟 <small>next test ${q[n].due}</small>`:`📝 learning <button data-know="${n}">I memorised it</button>`}</p>`).join('')||'<p>Start with Al-Fatiha.</p>'}</div>`},
+parent:()=>{
+if(S.pin&&!unlocked)return `<div class="card"><h3>Parent PIN</h3><input id="pinIn" type="password" inputmode="numeric"><button class="main" id="unlock">Open</button></div>`;
+return `<div class="card"><h3>👧 Children</h3><div class="row"><input id="newKid" placeholder="Child's name"><button id="addKid">Add</button></div><div class="row"><button id="rename">Rename selected</button><button id="remove">Remove selected</button></div></div>
+<div class="card"><h3>🕌 Prayer times</h3><div class="row"><input id="city" value="${esc(S.city)}"><input id="country" value="${esc(S.country)}"><button id="fetch">Get today's times</button></div><p><small>Check them against your mosque's timetable.</small></p>${PRAYERS.map(p=>`<div class="row">${p} <input type="time" data-time="${p}" value="${S.times[p]||''}"></div>`).join('')}</div>
+<div class="card"><h3>✏️ Edit lists</h3><small>One task per line.</small>${Object.keys(DEF).map(k=>`<p><b>${k}</b><textarea data-list="${k}">${esc(S.lists[k].join('\n'))}</textarea></p>`).join('')}</div>
+<div class="card"><h3>🔒 PIN</h3><input id="pin" inputmode="numeric" value="${esc(S.pin)}" placeholder="empty = none"><p><small>Keeps little hands out. It is not strong security.</small></p></div>`}
+};
+function render(){
+  $('kids').innerHTML=S.kids.map((k,i)=>`<button class="${i===S.cur?'main':''}" data-kid="${i}">${esc(k.name)}</button>`).join('');
+  $('app').innerHTML=views[tab]();
+  $('nav').innerHTML=[['home','🌟','Buddy'],['day','✅','My day'],['pray','🕌','Prayer'],['quran','📖','Quran'],['parent','🔒','Parent']].map(([id,i,l])=>`<button class="${tab===id?'on':''}" data-tab="${id}"><span>${i}</span>${l}</button>`).join('');
+  if(tab==='home')draw();
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,canvas');if(!b)return;const d=b.dataset,q=kid().q;
+  if(d.tab){tab=d.tab;unlocked=false}
+  else if(d.kid){S.cur=+d.kid}
+  else if(b.id==='praise'||b.id==='buddy')return praise();
+  else if(b.id==='talk')return parrot(b);
+  else if(d.id){today()[d.id]=!today()[d.id];if(today()[d.id])say(`Well done ${kid().name}!`)}
+  else if(d.min){clearInterval(timer);const end=Date.now()+d.min*60000;timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));if($('clock'))$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timer);say('Time is up! Great job.')}},500);return}
+  else if(b.id==='addS'){const n=$('surah').value;if(n)q[n]={known:false,level:0}}
+  else if(d.know){q[d.know]={known:true,level:0,due:day(1)}}
+  else if(d.pass){const s=q[d.pass];s.level=Math.min(s.level+1,4);s.due=day(GAPS[s.level]);say('Masha Allah! Well done!')}
+  else if(d.fail){q[d.fail].level=0;q[d.fail].due=day(1);say('Good try. We practise again tomorrow.')}
+  else if(b.id==='unlock'){if($('pinIn').value===S.pin)unlocked=true}
+  else if(b.id==='addKid'){const n=$('newKid').value.trim();if(n){S.kids.push({name:n,q:{},done:{}});S.cur=S.kids.length-1}}
+  else if(b.id==='rename'){const n=prompt('New name',kid().name);if(n)kid().name=n}
+  else if(b.id==='remove'){if(S.kids.length>1&&confirm('Remove '+kid().name+'?')){S.kids.splice(S.cur,1);S.cur=0}}
+  else if(b.id==='fetch'){S.city=$('city').value;S.country=$('country').value;
+    try{const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(S.city)}&country=${encodeURIComponent(S.country)}`),j=await r.json();PRAYERS.forEach(p=>S.times[p]=j.data.timings[p].slice(0,5))}
+    catch(x){alert('Could not get times. Please type them in.')}}
+  else return;
+  save();render();
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.time)S.times[d.time]=t.value;
+  else if(d.list)S.lists[d.list]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  else if(t.id==='pin')S.pin=t.value.trim();
+  else return;save()});
+// Reminders while the app is open: prayers and timed routine lines
+let last='';
+setInterval(()=>{const n=new Date(),now=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  if(now===last)return;last=now;
+  const p=PRAYERS.find(x=>S.times[x]===now),r=S.lists.routine.find(x=>x.startsWith(now));
+  const msg=p?`It is time for ${p} prayer.`:r?`Time to: ${r.slice(6)}`:'';
+  if(msg){tab='home';render();say(msg)}},5000);
+render();
+</script>
+</body>
+</html>
